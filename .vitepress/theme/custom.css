@@ -1,0 +1,140 @@
+/* Colors follow the Taube logo: lavender and sky blue on a night background. */
+:root {
+  --taube-green: #3f9d4f;
+  --taube-window: #1a1b26;
+  --taube-window-border: #2a2e45;
+  --taube-glow: rgb(122 92 214 / 45%);
+
+  --vp-c-brand-1: #6d4fd0;
+  --vp-c-brand-2: #7c5cd6;
+  --vp-c-brand-3: #8a6ce0;
+  --vp-c-brand-soft: rgb(124 92 214 / 14%);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #7c5cd6 20%, #1c8fc4);
+  --vp-button-brand-bg: #6d4fd0;
+  --vp-button-brand-hover-bg: #7c5cd6;
+  --vp-button-brand-active-bg: #5f43bd;
+}
+
+.dark {
+  --taube-green: #9ece6a;
+  --taube-glow: rgb(187 154 247 / 35%);
+
+  --vp-c-bg: #16161e;
+  --vp-c-bg-alt: #13131a;
+  --vp-c-bg-elv: #1f2030;
+  --vp-c-bg-soft: #1c1d2a;
+  --vp-c-divider: #292c40;
+  --vp-c-gutter: #101016;
+
+  --vp-c-brand-1: #bb9af7;
+  --vp-c-brand-2: #a585ee;
+  --vp-c-brand-3: #7c5cd6;
+  --vp-c-brand-soft: rgb(187 154 247 / 14%);
+
+  --vp-home-hero-name-background: linear-gradient(120deg, #bb9af7 20%, #7dcfff);
+  --vp-button-brand-bg: #7c5cd6;
+  --vp-button-brand-hover-bg: #8a6ce0;
+  --vp-button-brand-active-bg: #6d4fd0;
+}
+
+/* Home page */
+:root {
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, rgb(187 154 247 / 35%) 40%, rgb(125 207 255 / 35%) 60%);
+  --vp-home-hero-image-filter: blur(56px);
+}
+.dark {
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #7c5cd6 40%, #2a6f96 60%);
+  --vp-home-hero-image-filter: blur(72px);
+}
+.VPHome .VPHero .VPImage {
+  max-width: 260px;
+}
+@media (min-width: 960px) {
+  .VPHome .VPHero .VPImage {
+    max-width: 340px;
+  }
+}
+.VPHome .VPHero .text {
+  letter-spacing: -0.02em;
+}
+
+.VPHome .vp-doc h2 {
+  margin-top: 72px;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 30px;
+  letter-spacing: -0.02em;
+}
+.VPHome .vp-doc h2 + p {
+  max-width: 680px;
+  color: var(--vp-c-text-2);
+  font-size: 17px;
+}
+.VPHome .vp-doc img {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+}
+.home-closing {
+  margin: 88px 0 24px;
+  padding: 40px 28px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 16px;
+  background: radial-gradient(120% 140% at 50% 0%, var(--vp-c-brand-soft), transparent 70%);
+  text-align: center;
+}
+.home-closing h2 {
+  margin: 0 0 8px !important;
+}
+.home-closing p {
+  margin: 0 auto 20px !important;
+}
+.home-closing .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.home-closing .actions a {
+  padding: 8px 20px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.home-closing .actions a.primary {
+  border-color: transparent;
+  background: var(--vp-button-brand-bg);
+  color: #fff;
+}
+.home-closing .actions a:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+/* Prompts that a reader can say to their agent. */
+.vp-doc blockquote.say,
+.vp-doc .say > blockquote {
+  margin: 20px 0;
+  padding: 14px 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-left: 3px solid var(--vp-c-brand-1);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+}
+.vp-doc .say > blockquote > p {
+  color: var(--vp-c-text-1);
+  font-size: 16px;
+}
+.vp-doc .say::before {
+  content: "Ask your agent";
+  display: block;
+  margin-bottom: -12px;
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

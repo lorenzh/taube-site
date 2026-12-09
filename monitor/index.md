@@ -15,7 +15,7 @@ Taube Monitor shows your Taube sessions live in the terminal: the session list, 
 | [Keyboard shortcuts](terminal-monitor.md#keyboard-shortcuts) | Keys in the list and the details view |
 | [Settings](terminal-monitor.md#settings) | Taube home, keyboard presets, mouse, date and time format, columns and themes |
 | [Export a report](terminal-monitor.md#export-a-report) | Record watch events and make a summary |
-| [Claude Code plugin](claude-code-plugin.md) | The session pane inside Claude Code |
+| [Claude Code plugin](claude-code-plugin.md) <Badge type="warning" text="experimental" /> | The session pane inside Claude Code |
 
 ## Tour
 
@@ -31,6 +31,6 @@ Taube Monitor shows your Taube sessions live in the terminal: the session list, 
 
 ![Session details with context usage, caller, worktree, the prompt, an expanded tool group and the answer](/img/monitor/details.png)
 
-Taube Monitor is pre-1.0. See the [changelog](https://github.com/lorenzh/taube-monitor/blob/main/CHANGELOG.md) for released changes.
+Taube Monitor is pre-1.0. See the [changelog](changelog.md) for released changes.
 
 Source code and issues: [lorenzh/taube-monitor](https://github.com/lorenzh/taube-monitor) · Package: [@losoft/taube-monitor](https://www.npmjs.com/package/@losoft/taube-monitor)
