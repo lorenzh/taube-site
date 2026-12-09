@@ -23,7 +23,7 @@ hero:
 
 ## What to ask
 
-*Taube* is German for dove: it carries the messages. You keep talking to the agent you already use. Mention Taube and the agent you want.
+*Taube* is German for dove: it carries the messages. You keep talking to the agent you already use. Say what you want and mention Taube; the plugin's skills carry the steps. The right column names the skill each prompt starts.
 
 <PromptList />
 

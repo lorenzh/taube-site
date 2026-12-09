@@ -9,7 +9,7 @@ For a hard bug or a design question, one answer is a guess and three answers are
 
 <div class="say">
 
-> Send this bug to Codex, Claude and Grok as one Taube group and compare their answers.
+> Send this flaky test to Codex, Claude and Grok as one Taube group. Compare their diagnoses and say which one you would trust.
 
 </div>
 
