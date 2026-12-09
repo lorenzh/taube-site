@@ -32,7 +32,7 @@ With `--worktree`, a job gets its own Git worktree in `.worktrees/NAME` on the b
 
 - **A brief must stand alone.** The other agent does not see your conversation. See [write a good brief](/best-practices#write-a-brief-that-stands-alone).
 - **Name the jobs.** A request ID such as `api` or `tests` lets you say "tell the job `tests` to …" later.
-- **Limit the load.** Set how many agents run at once; extra jobs wait in a queue. See [limit concurrent sessions](/taube/cli#limit-concurrent-sessions).
+- **Limit the load.** Set how many agents run at once; extra jobs wait in a queue. See [limit concurrent sessions](/taube/configuration#limit-concurrent-sessions).
 - **Watch the batch.** [Taube Monitor](/monitor/) lists every job with its worktree, status and duration.
 
 ## Under the hood
@@ -43,4 +43,4 @@ taube dispatch "$target" --cwd "$dir" --detach --request-id tests --prompt-file 
 taube sessions wait --request-id api --request-id tests --include-result
 ```
 
-Details: [coordinate parallel dispatches](/taube/cli#coordinate-parallel-dispatches).
+Details: [coordinate parallel dispatches](/taube/parallel-jobs#coordinate-parallel-dispatches).

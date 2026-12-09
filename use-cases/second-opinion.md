@@ -40,4 +40,4 @@ taube dispatch "$target" --model "$model" --effort "$effort" --cwd "$dir" \
 taube sessions wait --request-id review-1 --include-result
 ```
 
-A follow-up to the same conversation uses `taube dispatch --session ID`. Details: [send a prompt to an existing conversation](/taube/cli#send-a-prompt-to-an-existing-conversation) and [wait and collect results](/taube/cli#wait-and-collect-results).
+A follow-up to the same conversation uses `taube dispatch --session ID`. Details: [send a prompt to an existing conversation](/taube/follow-ups#send-a-prompt-to-an-existing-conversation) and [wait and collect results](/taube/parallel-jobs#wait-and-collect-results).

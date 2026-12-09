@@ -15,7 +15,7 @@ A job that runs in the background is not out of reach. You can add to it, change
 
 </div>
 
-Your agent sends another prompt to the same conversation, by the job's ID or by the name you gave it. The other agent takes it up after its current turn. See [send a follow-up](/taube/cli#send-a-follow-up).
+Your agent sends another prompt to the same conversation, by the job's ID or by the name you gave it. The other agent takes it up after its current turn. See [send a follow-up](/taube/follow-ups#send-a-follow-up).
 
 ## Change direction now
 
@@ -25,7 +25,7 @@ Your agent sends another prompt to the same conversation, by the job's ID or by 
 
 </div>
 
-Taube cancels the running turn and sends the new instruction in the same conversation. The agent keeps its context, so this is better than stopping the job and starting a new one. See [interrupt the running turn](/taube/cli#interrupt-the-running-turn).
+Taube cancels the running turn and sends the new instruction in the same conversation. The agent keeps its context, so this is better than stopping the job and starting a new one. See [interrupt the running turn](/taube/follow-ups#interrupt-the-running-turn).
 
 ## Ask for the status
 

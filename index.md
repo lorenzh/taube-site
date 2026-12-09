@@ -81,7 +81,7 @@ The demo shows sample sessions and needs no Taube setup. [Taube Monitor manual](
   <div><dt><a href="/use-cases/steer-a-running-job">Steer a running job</a></dt><dd>Send a follow-up, or interrupt an agent and give it a new instruction at once. It keeps its context.</dd></div>
   <div><dt><a href="/use-cases/parallel-work">Separate worktrees</a></dt><dd>Each job can get its own Git worktree and branch, so parallel edits stay apart.</dd></div>
   <div><dt><a href="/best-practices#permissions">Permissions</a></dt><dd>Allow tools up front, or answer an agent's permission requests while it runs.</dd></div>
-  <div><dt><a href="/taube/cli#limit-concurrent-sessions">A queue</a></dt><dd>Limit how many agents run at once. Extra jobs wait until a slot is free.</dd></div>
+  <div><dt><a href="/taube/configuration#limit-concurrent-sessions">A queue</a></dt><dd>Limit how many agents run at once. Extra jobs wait until a slot is free.</dd></div>
   <div><dt><a href="/taube/cli">A CLI for scripts</a></dt><dd>The plugins call the <code>taube</code> CLI. You can use it directly.</dd></div>
   <div><dt><a href="/use-cases/remote-hosts">Other machines</a> <Badge type="warning" text="experimental" /></dt><dd>Run jobs on other machines over SSH, or let Taube pick a free host.</dd></div>
 </dl>

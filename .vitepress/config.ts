@@ -95,10 +95,6 @@ export default defineConfig({
           items: [
             { text: "Overview", link: "/taube/" },
             ...guideItems("taube"),
-            {
-              text: `Remote hosts${experimental}`,
-              link: "/taube/cli#remote-hosts",
-            },
             { text: "Changelog", link: "/taube/changelog" },
           ],
         },

@@ -42,4 +42,4 @@ taube dispatch --detach --group compare --prompt-file brief.md --worktree \
 taube sessions wait --group compare --include-result
 ```
 
-Details: [send the same brief to a group](/taube/cli#send-the-same-brief-to-a-group).
+Details: [send the same brief to a group](/taube/parallel-jobs#send-the-same-brief-to-a-group).
