@@ -74,7 +74,6 @@ onBeforeUnmount(() => clearTimeout(timer));
           <template v-if="step >= 1">
             <p class="who">Codex</p>
             <p class="bubble tool">
-              <span class="dove" aria-hidden="true">🕊</span>
               taube dispatch → claude, grok
             </p>
           </template>
@@ -146,9 +145,8 @@ onBeforeUnmount(() => clearTimeout(timer));
 .pane {
   min-width: 0;
   border: 1px solid var(--taube-window-border);
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--taube-window);
-  box-shadow: 0 24px 60px -32px var(--taube-glow);
   color: #c0caf5;
   overflow: hidden;
 }
@@ -201,7 +199,7 @@ onBeforeUnmount(() => clearTimeout(timer));
 .bubble.tool {
   padding: 5px 10px;
   border: 1px solid var(--taube-window-border);
-  border-radius: 7px;
+  border-radius: 3px;
   color: #7dcfff;
   font-family: var(--vp-font-family-mono);
   font-size: 12.5px;
@@ -299,9 +297,9 @@ figcaption {
   font-size: 13px;
 }
 figcaption button {
-  padding: 3px 14px;
+  padding: 3px 12px;
   border: 1px solid var(--vp-c-divider);
-  border-radius: 999px;
+  border-radius: 4px;
   color: var(--vp-c-text-1);
   font-size: 13px;
   font-weight: 500;

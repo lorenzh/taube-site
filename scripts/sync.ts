@@ -3,7 +3,7 @@
 import { existsSync } from "node:fs";
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { basename, join, posix, resolve } from "node:path";
-import { checkoutOf, type Source, sources } from "./sources.ts";
+import { checkoutOf, inOrder, type Source, sources } from "./sources.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const kept = "index.md";
@@ -93,10 +93,13 @@ async function clean(folder: string) {
   }
 }
 
+// Every Markdown file of the guides folder is a user guide unless excluded.
 async function guidesOf(source: Source, from: string) {
-  if (source.only) return source.only;
   const entries = await readdir(join(from, source.guides));
-  return entries.filter((entry) => entry.endsWith(".md")).sort();
+  const guides = entries.filter(
+    (entry) => entry.endsWith(".md") && !source.exclude.includes(entry),
+  );
+  return inOrder(guides, source.order);
 }
 
 async function sync(source: Source) {

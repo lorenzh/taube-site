@@ -9,8 +9,10 @@ export type Source = {
   defaultCheckout: string;
   // Folder of the user guides inside the repository.
   guides: string;
-  // Guides to publish. All Markdown files of the folder if absent.
-  only?: string[];
+  // Files of the guides folder that are not user guides.
+  exclude: string[];
+  // Sidebar order. Guides that are not listed follow in alphabetical order.
+  order: string[];
   // Images for the site's own pages, relative to the repository root.
   images: string[];
   // Headings of experimental features. The site adds a notice below each.
@@ -26,7 +28,15 @@ export const sources: Source[] = [
     checkoutEnv: "TAUBE_DIR",
     defaultCheckout: "../taube",
     guides: "plugins/taube/skills/taube-docs/references",
-    only: ["installation.md", "cli.md", "resume.md", "discovery-notes.md"],
+    exclude: [],
+    order: [
+      "getting-started.md",
+      "installation.md",
+      "concepts.md",
+      "cli.md",
+      "resume.md",
+      "discovery-notes.md",
+    ],
     images: [
       "docs/logo.svg",
       "docs/how-it-works.png",
@@ -50,7 +60,18 @@ export const sources: Source[] = [
     checkoutEnv: "TAUBE_MONITOR_DIR",
     defaultCheckout: "../taube-monitor",
     guides: "docs",
-    only: ["terminal-monitor.md", "claude-code-plugin.md"],
+    // Until the development documents move to docs/development/.
+    exclude: ["development.md", "releasing.md"],
+    order: [
+      "terminal-monitor.md",
+      "reading-sessions.md",
+      "acting-on-sessions.md",
+      "keyboard-shortcuts.md",
+      "settings.md",
+      "reports.md",
+      "troubleshooting.md",
+      "claude-code-plugin.md",
+    ],
     images: [
       "docs/overview.png",
       "docs/compare.png",
@@ -74,4 +95,13 @@ export function sourceOf(section: string) {
 export function checkoutOf(source: Source, root: string) {
   const path = process.env[source.checkoutEnv] ?? source.defaultCheckout;
   return path.startsWith("/") ? path : `${root}/${path}`;
+}
+
+// Places listed guides first, in the given order, and the rest after them.
+export function inOrder(guides: string[], order: string[]) {
+  const rank = (guide: string) => {
+    const at = order.indexOf(guide);
+    return at === -1 ? order.length : at;
+  };
+  return [...guides].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 }

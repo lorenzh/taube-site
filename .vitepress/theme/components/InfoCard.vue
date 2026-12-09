@@ -8,7 +8,6 @@ defineProps<{ title: string; href?: string; label?: string; quote?: string }>();
     <p class="info-card-title">{{ title }}</p>
     <p v-if="quote" class="info-card-quote">“{{ quote }}”</p>
     <div class="info-card-text"><slot /></div>
-    <p v-if="href" class="info-card-more" aria-hidden="true">Read more →</p>
   </component>
 </template>
 
@@ -16,17 +15,13 @@ defineProps<{ title: string; href?: string; label?: string; quote?: string }>();
 .info-card {
   display: flex;
   flex-direction: column;
-  padding: 22px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg-soft);
+  padding: 18px 0 20px;
+  border-top: 1px solid var(--vp-c-divider);
   color: inherit;
   text-decoration: none;
-  transition: border-color 0.2s, transform 0.2s;
 }
-a.info-card:hover {
-  border-color: var(--vp-c-brand-1);
-  transform: translateY(-2px);
+a.info-card:hover .info-card-title {
+  color: var(--vp-c-brand-1);
 }
 .info-card p {
   margin: 0;
@@ -34,10 +29,8 @@ a.info-card:hover {
 .info-card-label {
   margin-bottom: 6px !important;
   color: var(--vp-c-brand-1);
+  font-family: var(--vp-font-family-mono);
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 .info-card-title {
   color: var(--vp-c-text-1);
@@ -59,17 +52,5 @@ a.info-card:hover {
   color: var(--vp-c-text-2);
   font-size: 14px;
   line-height: 1.6;
-}
-.info-card-more {
-  margin-top: auto !important;
-  padding-top: 14px;
-  color: var(--vp-c-brand-1);
-  font-size: 14px;
-  font-weight: 500;
-}
-@media (prefers-reduced-motion: reduce) {
-  .info-card {
-    transition: none;
-  }
 }
 </style>

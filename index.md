@@ -4,43 +4,32 @@ title: Taube
 titleTemplate: Coding agents that hand tasks to each other
 
 hero:
-  name: Taube
+  name: taube
   text: Your coding agents hand tasks to each other
   tagline: Ask once in Codex, Claude Code or Grok Build. Your agent sends parts of the work to other agents and brings their answers back into the same conversation.
-  image:
-    src: /img/taube/logo.svg
-    alt: Taube dove logo
   actions:
     - theme: brand
       text: Get started
       link: /start
     - theme: alt
-      text: See the use cases
+      text: Use cases
       link: /use-cases/
     - theme: alt
       text: GitHub
       link: https://github.com/lorenzh/taube
 ---
 
-## See it in action
-
-You ask in one agent. Taube starts the others, and Taube Monitor shows them at work.
-
 <LiveDemo />
 
-## One prompt, several agents
+## What to ask
 
-*Taube* is German for dove: it carries the messages. You keep talking to the agent you already use. Mention Taube and the agent you want, and the work goes there.
+*Taube* is German for dove: it carries the messages. You keep talking to the agent you already use. Mention Taube and the agent you want.
 
-<CardGrid>
-  <InfoCard label="A second opinion" title="Let another model family review the change" href="/use-cases/second-opinion" quote="Use Taube to let Grok review this diff. Fix what it finds, then ask it to check again." />
-  <InfoCard label="Parallel work" title="Split a task among several agents" href="/use-cases/parallel-work" quote="Split this refactoring into three jobs and run them with Taube, each in its own worktree." />
-  <InfoCard label="Compare agents" title="Send one brief to a group" href="/use-cases/compare-agents" quote="Send this bug to Codex, Claude and Grok as one Taube group and compare their answers." />
-</CardGrid>
+<PromptList />
 
-[All use cases →](/use-cases/)
+[All use cases](/use-cases/) · [Best practices](/best-practices)
 
-## Install it where you type your prompts
+## Install
 
 Taube is a native plugin for Codex, Claude Code and Grok Build. You need Node.js 22.13 or later and npm, and you sign in to each agent you want to hand work to.
 
@@ -66,17 +55,15 @@ npx skills add lorenzh/taube
 
 :::
 
-Start a new session and ask in plain words. [Get started →](/start)
+Then start a new session and ask in plain words. [Get started](/start) has the details.
 
-## It hands work to the agents you have
+## Supported agents
 
-Each target needs its own sign-in. Besides these aliases, Taube starts any agent of the Agent Client Protocol (ACP) registry by its ID.
+Each agent needs its own sign-in. Besides these, Taube starts any agent of the Agent Client Protocol (ACP) registry by its ID. [How Taube finds agents](/taube/discovery-notes)
 
 <AgentList />
 
-[How Taube finds agents →](/taube/discovery-notes)
-
-## Watch every job in Taube Monitor
+## Taube Monitor
 
 Open a second terminal and see who works on what. Read each conversation live, compare the answers of a group side by side, reply to an agent, redirect a running turn or stop a job.
 
@@ -86,29 +73,17 @@ Open a second terminal and see who works on what. Read each conversation live, c
 npx @losoft/taube-monitor --demo
 ```
 
-The demo shows sample sessions and needs no Taube setup. [Taube Monitor manual →](/monitor/)
+The demo shows sample sessions and needs no Taube setup. [Taube Monitor manual](/monitor/)
 
-## More than a hand-off
+## What else it does
 
-<CardGrid>
-  <InfoCard title="Steer a running job" href="/use-cases/steer-a-running-job">Send a follow-up, or interrupt an agent and give it a new instruction at once. It keeps its context.</InfoCard>
-  <InfoCard title="Separate worktrees" href="/use-cases/parallel-work">Each job can get its own Git worktree and branch, so parallel edits stay apart.</InfoCard>
-  <InfoCard label="Experimental" title="Other machines" href="/use-cases/remote-hosts">Run jobs on other machines over SSH, or let Taube pick a free host.</InfoCard>
-  <InfoCard title="Permissions under your control" href="/best-practices#permissions">Allow tools up front, or answer an agent's permission requests while it runs.</InfoCard>
-  <InfoCard title="A queue for busy days" href="/taube/cli#limit-concurrent-sessions">Limit how many agents run at once. Extra jobs wait until a slot is free.</InfoCard>
-  <InfoCard title="A CLI for scripts" href="/taube/cli">The plugins call the <code>taube</code> CLI. You can use it directly in scripts.</InfoCard>
-</CardGrid>
+<dl>
+  <div><dt><a href="/use-cases/steer-a-running-job">Steer a running job</a></dt><dd>Send a follow-up, or interrupt an agent and give it a new instruction at once. It keeps its context.</dd></div>
+  <div><dt><a href="/use-cases/parallel-work">Separate worktrees</a></dt><dd>Each job can get its own Git worktree and branch, so parallel edits stay apart.</dd></div>
+  <div><dt><a href="/best-practices#permissions">Permissions</a></dt><dd>Allow tools up front, or answer an agent's permission requests while it runs.</dd></div>
+  <div><dt><a href="/taube/cli#limit-concurrent-sessions">A queue</a></dt><dd>Limit how many agents run at once. Extra jobs wait until a slot is free.</dd></div>
+  <div><dt><a href="/taube/cli">A CLI for scripts</a></dt><dd>The plugins call the <code>taube</code> CLI. You can use it directly.</dd></div>
+  <div><dt><a href="/use-cases/remote-hosts">Other machines</a> <Badge type="warning" text="experimental" /></dt><dd>Run jobs on other machines over SSH, or let Taube pick a free host.</dd></div>
+</dl>
 
-<div class="home-closing">
-
-## Open source, MIT licensed
-
-Taube and Taube Monitor are developed in the open. Both are pre-1.0: commands and behavior can still change between releases.
-
-<div class="actions">
-  <a class="primary" href="/start">Get started</a>
-  <a href="/community">Community and contributing</a>
-  <a href="/taube/changelog">Changelog</a>
-</div>
-
-</div>
+<p class="home-end">Taube and Taube Monitor are open source under the MIT license and pre-1.0: commands and behavior can still change between releases. <a href="/community">Community and contributing</a> · <a href="/faq">FAQ</a> · <a href="/taube/changelog">Changelog</a></p>

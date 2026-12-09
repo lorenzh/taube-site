@@ -15,19 +15,22 @@ const agents = [
 <template>
   <ul class="agents">
     <li v-for="[alias, name] in agents" :key="alias">
-      <code>{{ alias }}</code>
       <span>{{ name }}</span>
+      <code>{{ alias }}</code>
     </li>
   </ul>
 </template>
 
 <style scoped>
+/* Plain labels in one row on a wide screen. They wrap on a narrow one. */
 .agents {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 18px 28px;
   margin: 24px 0;
-  padding: 0;
+  padding: 18px 0;
+  border-block: 1px solid var(--vp-c-divider);
   list-style: none;
 }
 .agents li {
@@ -35,17 +38,17 @@ const agents = [
   flex-direction: column;
   gap: 2px;
   margin: 0;
-  padding: 12px 14px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
-}
-.agents code {
-  align-self: flex-start;
-  color: var(--vp-c-brand-1);
-  font-size: 13px;
+  white-space: nowrap;
 }
 .agents span {
+  color: var(--vp-c-text-1);
+  font-size: 15px;
+  font-weight: 500;
+}
+.agents code {
+  padding: 0;
+  background: none;
   color: var(--vp-c-text-2);
-  font-size: 14px;
+  font-size: 12.5px;
 }
 </style>
