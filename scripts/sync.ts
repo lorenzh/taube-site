@@ -37,6 +37,22 @@ function rewriteLinks(text: string, source: Source, published: Set<string>) {
   );
 }
 
+// A guide may embed an image of its own repository by its raw GitHub URL, so
+// that it also shows on npm. The site serves its own copy instead: a visitor's
+// browser then contacts no other server. Returns the page and the image paths.
+function localImages(text: string, source: Source) {
+  const raw = `https://raw.githubusercontent.com/${source.repository}/main/`;
+  const images: string[] = [];
+  const page = text.replaceAll(
+    new RegExp(`${raw.replaceAll(".", "\\.")}([^)\\s"']+)`, "g"),
+    (_, path: string) => {
+      images.push(path);
+      return `/img/${source.section}/${basename(path)}`;
+    },
+  );
+  return { page, images };
+}
+
 // The release workflow writes versions and their groups at the same heading
 // level. Nest the groups so that the page outline lists the versions.
 function changelogPage(text: string, source: Source) {
@@ -108,9 +124,12 @@ async function sync(source: Source) {
   await clean(target);
   const guides = await guidesOf(source, from);
   const published = new Set(guides);
+  const embedded = new Set<string>();
   for (const guide of guides) {
     const text = await readFile(join(from, source.guides, guide), "utf8");
-    const page = markExperimental(rewriteLinks(text, source, published), guide, source);
+    const linked = markExperimental(rewriteLinks(text, source, published), guide, source);
+    const { page, images } = localImages(linked, source);
+    for (const image of images) embedded.add(image);
     await writeFile(join(target, guide), page);
   }
   const changelog = await readFile(join(from, "CHANGELOG.md"), "utf8");
@@ -118,11 +137,12 @@ async function sync(source: Source) {
   const images = join(root, "public", "img", source.section);
   await rm(images, { recursive: true, force: true });
   await mkdir(images, { recursive: true });
-  for (const image of source.images) {
+  const copied = new Set([...source.images, ...embedded]);
+  for (const image of copied) {
     await copyFile(join(from, image), join(images, basename(image)));
   }
   console.log(
-    `${source.repository}: ${guides.length} guides, changelog, ${source.images.length} images`,
+    `${source.repository}: ${guides.length} guides, changelog, ${copied.size} images`,
   );
 }
 

@@ -81,6 +81,8 @@ export default defineConfig({
           { text: "FAQ", link: "/faq" },
           { text: "Community", link: "/community" },
           { text: "losoft.dev", link: "https://losoft.dev" },
+          { text: "Imprint", link: "https://losoft.dev/imprint/" },
+          { text: "Privacy", link: "https://losoft.dev/privacy/" },
           { text: "Taube changelog", link: "/taube/changelog" },
           { text: "Taube Monitor changelog", link: "/monitor/changelog" },
         ],
@@ -178,7 +180,7 @@ export default defineConfig({
     socialLinks: [{ icon: "github", link: "https://github.com/lorenzh/taube" }],
     footer: {
       message:
-        'Released under the MIT License. <a href="/community">Community</a> · <a href="/faq">FAQ</a> · <a href="https://github.com/lorenzh/taube">GitHub</a> · A project from <a href="https://losoft.dev">losoft.dev</a>',
+        'Released under the MIT License. <a href="/community">Community</a> · <a href="/faq">FAQ</a> · <a href="https://github.com/lorenzh/taube">GitHub</a> · A project from <a href="https://losoft.dev">losoft.dev</a> · <a href="https://losoft.dev/imprint/">Imprint</a> · <a href="https://losoft.dev/privacy/">Privacy</a>',
       copyright: "Copyright © 2026 taube contributors",
     },
   },
