@@ -30,6 +30,10 @@ function guideItems(section: "taube" | "monitor") {
   });
 }
 
+// public/og.png, rendered from scripts/share-image/og.html.
+const shareImageAlt =
+  "Taube: your coding agents hand tasks to each other. A Taube Monitor window lists four jobs run by Claude, Grok and Codex. taube.losoft.dev";
+
 export default defineConfig({
   lang: "en",
   title: "Taube",
@@ -44,9 +48,13 @@ export default defineConfig({
     ["meta", { name: "theme-color", content: "#16161e" }],
     ["meta", { property: "og:type", content: "website" }],
     ["meta", { property: "og:site_name", content: "Taube" }],
-    ["meta", { property: "og:image", content: `${site}/img/taube/social-preview.png` }],
+    ["meta", { property: "og:image", content: `${site}/og.png` }],
+    ["meta", { property: "og:image:width", content: "1200" }],
+    ["meta", { property: "og:image:height", content: "630" }],
+    ["meta", { property: "og:image:alt", content: shareImageAlt }],
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
-    ["meta", { name: "twitter:image", content: `${site}/img/taube/social-preview.png` }],
+    ["meta", { name: "twitter:image", content: `${site}/og.png` }],
+    ["meta", { name: "twitter:image:alt", content: shareImageAlt }],
   ],
   // Every page gets its own title, description and address for link previews.
   transformHead({ pageData }) {
