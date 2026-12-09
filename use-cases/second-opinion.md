@@ -9,7 +9,7 @@ A model tends to miss the same things when it reviews its own work. With Taube, 
 
 <div class="say">
 
-> Get a cross-family review of this branch with Taube. Fix what holds up, then have the same reviewer check the fixes.
+> Get a cross-family review of this branch with Taube: Claude and Grok, in parallel. Fix what holds up, then have both check the fixes.
 
 </div>
 
@@ -26,6 +26,7 @@ The `taube-cross-family-review` skill carries these steps. Your agent picks it w
 
 ## Good to know
 
+- **Ask two reviewers.** Name two agents from different model families, as in the prompt above. They review in parallel, each in its own conversation, and each rechecks the fixes there.
 - **Keep the review read-only.** A reviewer needs to read, search and run the checks, not to edit. See [permissions](/best-practices#permissions).
 - **Name what "good" means.** A review against acceptance criteria and test commands finds more than "have a look".
 - **Check that the families differ.** Taube records the model each run reported. Your agent reads it before it calls the verdict independent.
