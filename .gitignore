@@ -1,4 +1,5 @@
 node_modules/
+.worktrees/
 .vitepress/dist/
 .vitepress/cache/
 sources/
