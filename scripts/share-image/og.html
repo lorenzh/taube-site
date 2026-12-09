@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- Source of public/og.png, the share image of taube.losoft.dev (1200 x 630).
+     Render it with: bun scripts/share-image/render.ts -->
+<html lang="en">
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Space Grotesk"; font-weight: 300 700;
+  src: url("../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800;
+  src: url("../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2"); }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1200px; height: 630px; padding: 60px 68px; background: #16161e; color: #e6e9f7;
+  font-family: "Space Grotesk", sans-serif; display: grid; grid-template-columns: 1fr 440px; gap: 48px; }
+.mono { font-family: "JetBrains Mono", monospace; }
+.left { display: flex; flex-direction: column; }
+.name { display: flex; align-items: center; gap: 20px; font-size: 44px; font-weight: 500; color: #bb9af7; }
+.name svg { width: 76px; height: 76px; }
+h1 { margin-top: 36px; font-size: 56px; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; }
+p { margin-top: 22px; font-size: 26px; line-height: 1.4; color: #a9b1d6; }
+.url { margin-top: auto; font-size: 30px; color: #7dcfff; }
+.pane { align-self: center; min-width: 0; border: 1px solid #2a2e45; border-radius: 8px; background: #1a1b26; font-size: 18px; }
+.bar { display: flex; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #2a2e45; color: #565f89; }
+.bar i { width: 12px; height: 12px; border-radius: 50%; background: #414868; align-self: center; }
+.bar span { margin-left: auto; font-size: 16px; }
+.body { padding: 22px; }
+.title { color: #bb9af7; }
+.head, .row { display: grid; grid-template-columns: 1.25fr 0.85fr 1.5fr; gap: 10px; padding: 7px 0; white-space: nowrap; }
+.head { margin-top: 18px; color: #565f89; font-size: 16px; }
+.claude { color: #ff9e64; } .grok { color: #9ece6a; } .codex { color: #7aa2f7; }
+.run { color: #7dcfff; } .done { color: #9ece6a; }
+.keys { margin-top: 20px; padding-top: 14px; border-top: 1px solid #2a2e45; color: #565f89; font-size: 16px; }
+</style>
+<body>
+  <div class="left">
+    <div class="name mono"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 512 512" aria-hidden="true">
+  <g transform="translate(256 256) scale(1.65) translate(-107.5 -123)" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#bb9af7" d="M 141 117
+      C 130 109 134 86 103 68
+      C 77 53 60 35 52 11
+      C 48 -2 31 18 37 40
+      C 39 48 44 54 49 58
+      M 37 44
+      C 33 39 29 38 26 44
+      C 16 62 29 84 48 93
+      M 35 85
+      C 26 81 22 91 27 103
+      C 33 117 47 127 62 127
+      M 47 123
+      C 36 137 67 156 94 154
+      C 100 154 104 153 109 151
+      M 98 154
+      C 81 172 55 174 32 172
+      C 19 171 10 170 7 180
+      C 3 196 23 202 59 186
+      M 21 196
+      C 7 199 7 216 20 220
+      C 31 224 47 215 62 202
+      M 36 219
+      C 26 227 30 239 43 239
+      C 62 239 71 221 81 206
+      C 88 196 96 190 111 190
+      C 146 190 165 171 175 141
+      C 181 121 184 102 209 98
+      C 200 93 198 82 184 82
+      C 160 82 154 109 141 117
+      Q 145 120 149 120"/>
+    <path stroke="#7dcfff" d="M 45 64 C 51 79 72 97 96 99
+      M 53 103 C 62 114 77 122 93 122"/>
+  </g>
+</svg><span>$ taube</span></div>
+    <h1>Your coding agents hand tasks to each other</h1>
+    <p>Ask once in Codex, Claude Code or Grok Build. The answers come back to you.</p>
+    <div class="url mono">taube.losoft.dev</div>
+  </div>
+  <div class="pane mono">
+    <div class="bar"><i></i><i></i><i></i><span>taube-monitor</span></div>
+    <div class="body">
+      <div class="title">TAUBE MONITOR</div>
+      <div class="head"><span>NAME</span><span>HARNESS</span><span>STATUS</span></div>
+      <div class="row"><span>review</span><span class="claude">claude</span><span class="done">✓ completed</span></div>
+      <div class="row"><span>tests</span><span class="grok">grok</span><span class="run">● running</span></div>
+      <div class="row"><span>api</span><span class="codex">codex</span><span class="run">● running</span></div>
+      <div class="row"><span>docs</span><span class="claude">claude</span><span class="done">✓ completed</span></div>
+      <div class="keys">↑/↓ move · → details · q quit</div>
+    </div>
+  </div>
+</body>
+</html>

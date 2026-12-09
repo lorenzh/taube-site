@@ -45,6 +45,10 @@ Every Markdown file in a guides folder is published and appears in the sidebar o
 - To keep a file of the folder off the site, add it to `exclude`.
 - Link important guides from the overview page of the manual, `taube/index.md` or `monitor/index.md`.
 
+## Share image
+
+`public/og.png` is the image that link previews show. Its source is `scripts/share-image/og.html`. After a change, render it again with `bun scripts/share-image/render.ts` and commit the PNG. The script needs a local Playwright with Chromium, which is not a dependency of this site.
+
 ## Deployment
 
 The [Deploy workflow](.github/workflows/deploy.yml) builds the site and publishes it to GitHub Pages on every push to `main`, every night, and on request. A pull request runs the build without publishing.

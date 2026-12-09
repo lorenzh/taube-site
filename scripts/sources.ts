@@ -48,7 +48,6 @@ export const sources: Source[] = [
       "docs/logo.svg",
       "docs/how-it-works.png",
       "docs/monitor.png",
-      "docs/social-preview.png",
     ],
     experimental: [
       { guide: "remote-hosts.md", heading: "# Remote hosts", feature: "Remote hosts are" },
