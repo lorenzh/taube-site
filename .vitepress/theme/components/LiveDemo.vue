@@ -43,22 +43,19 @@ const scenarios: Scenario[] = [
     tab: "Review",
     host: "codex",
     prompt:
-      "Get a cross-family review of this branch with Taube: Claude and Grok, in parallel. Fix what holds up, then have both check the fixes.",
+      "Get a cross-family review of this branch with Taube: Claude and Grok, in parallel. Fix what holds up.",
     rows: [
       { name: "review-claude", agent: "claude", duration: 163 },
       { name: "review-grok", agent: "grok", duration: 148 },
-      { name: "recheck-claude", agent: "claude", duration: 44 },
-      { name: "recheck-grok", agent: "grok", duration: 38 },
     ],
     steps: [
       { wait: 700, kind: "skill", text: "taube-cross-family-review" },
       { wait: 900, kind: "tool", text: "taube dispatch claude --request-id review-claude", start: [0] },
       { wait: 500, kind: "tool", text: "taube dispatch grok --request-id review-grok", start: [1] },
       { wait: 2200, finish: [1] },
-      { wait: 900, kind: "note", text: "Claude: parser.ts:88 drops a trailing comma. Grok: empty input has no test. Both hold up, fixing.", finish: [0] },
-      { wait: 2000, kind: "tool", text: "taube dispatch --session … (both reviewers)", start: [2, 3] },
-      { wait: 1500, finish: [3] },
-      { wait: 700, kind: "answer", text: "Clean verdict from both in round 2. Two model families other than mine reviewed it. Both fixes are in, 86 tests pass.", finish: [2] },
+      { wait: 900, kind: "tool", text: "taube sessions wait · 2/2 finished", finish: [0] },
+      { wait: 1400, kind: "note", text: "Claude: parser.ts:88 drops a trailing comma. Grok: empty input has no test. Both hold up." },
+      { wait: 2200, kind: "answer", text: "Fixed both findings and added the missing test; 86 tests pass. Two model families other than mine reviewed this branch." },
     ],
   },
   {
