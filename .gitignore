@@ -1,0 +1,11 @@
+node_modules/
+.vitepress/dist/
+.vitepress/cache/
+sources/
+
+# Copied from the Taube and Taube Monitor repositories by scripts/sync.ts.
+taube/*
+!taube/index.md
+monitor/*
+!monitor/index.md
+public/img/

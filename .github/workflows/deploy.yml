@@ -1,0 +1,71 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # The guides live in other repositories, so rebuild every night.
+  schedule:
+    - cron: "41 3 * * *"
+  # Lets Taube and Taube Monitor request a rebuild after a guide changed.
+  repository_dispatch:
+    types: [guides-changed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out the Taube guides
+        uses: actions/checkout@v4
+        with:
+          repository: lorenzh/taube
+          path: sources/taube
+          persist-credentials: false
+      - name: Check out the Taube Monitor guides
+        uses: actions/checkout@v4
+        with:
+          repository: lorenzh/taube-monitor
+          path: sources/taube-monitor
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      # The build fails on a dead link in any guide.
+      - run: bun run build
+        env:
+          TAUBE_DIR: sources/taube
+          TAUBE_MONITOR_DIR: sources/taube-monitor
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: .vitepress/dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
