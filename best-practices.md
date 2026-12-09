@@ -50,7 +50,7 @@ Decide at the start what a job may do.
 - **Know your defaults.** A configured default applies to every dispatch. Check it with `taube config list --effective --target ID`.
 - **Answer requests in time.** In caller mode, a job waits for your decision and the request expires. [Taube Monitor](/monitor/terminal-monitor#permission-requests) shows pending requests.
 
-Follow-ups inherit the allowances of their conversation. Details: [authentication and permissions](/taube/cli#authentication-and-permissions).
+Follow-ups inherit the allowances of their conversation. Details: [authentication and permissions](/taube/permissions).
 
 ## Name your jobs
 
@@ -58,7 +58,7 @@ A request ID such as `api` or `review-1` costs nothing and pays off later: you c
 
 ## Limit how much runs at once
 
-Many agents at the same time use up rate limits and memory. Set `maxSessions`, and a limit per target if one agent is scarce. Extra jobs wait in a queue. See [limit concurrent sessions](/taube/cli#limit-concurrent-sessions).
+Many agents at the same time use up rate limits and memory. Set `maxSessions`, and a limit per target if one agent is scarce. Extra jobs wait in a queue. See [limit concurrent sessions](/taube/configuration#limit-concurrent-sessions).
 
 ## Keep an eye on it
 
@@ -66,4 +66,4 @@ Open [Taube Monitor](/monitor/) in a second terminal during a batch. You see a s
 
 ## Choose model and effort on purpose
 
-Let your agent look up the models and efforts each target offers before it starts, and set defaults per target with `taube config`. See [choose a model and effort](/taube/cli#choose-a-model-and-effort) and [configure dispatch defaults](/taube/cli#configure-dispatch-defaults).
+Let your agent look up the models and efforts each target offers before it starts, and set defaults per target with `taube config`. See [choose a model and effort](/taube/cli#choose-a-model-and-effort) and [configure dispatch defaults](/taube/configuration#configure-dispatch-defaults).

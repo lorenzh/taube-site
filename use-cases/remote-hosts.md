@@ -35,4 +35,4 @@ taube dispatch codex --host auto --host-label linux \
 taube sessions wait ID --host build-a --include-result
 ```
 
-Details: [remote hosts](/taube/cli#remote-hosts) and [install on a remote host](/taube/installation#install-on-a-remote-host).
+Details: [remote hosts](/taube/remote-hosts) and [install on a remote host](/taube/installation#install-on-a-remote-host).

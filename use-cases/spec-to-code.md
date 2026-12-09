@@ -45,4 +45,4 @@ taube dispatch --detach --group limit --prompt-file brief.md --worktree \
 taube sessions wait --group limit --include-result
 ```
 
-Details: [send the same brief to a group](/taube/cli#send-the-same-brief-to-a-group).
+Details: [send the same brief to a group](/taube/parallel-jobs#send-the-same-brief-to-a-group).
