@@ -11,10 +11,13 @@ Taube Monitor shows your Taube sessions live in the terminal: the session list, 
 
 | Guide | What it covers |
 | --- | --- |
-| [Terminal monitor](terminal-monitor.md) | Install, choose a scope, browse sessions, read transcripts, reply and stop |
-| [Keyboard shortcuts](terminal-monitor.md#keyboard-shortcuts) | Keys in the list and the details view |
-| [Settings](terminal-monitor.md#settings) | Taube home, keyboard presets, mouse, date and time format, columns and themes |
-| [Export a report](terminal-monitor.md#export-a-report) | Record watch events and make a summary |
+| [Terminal monitor](terminal-monitor.md) | Install, start and choose which sessions you see |
+| [Read sessions](reading-sessions.md) | The session list, group comparison, session details and transcripts |
+| [Act on sessions](acting-on-sessions.md) | Reply, interrupt a running turn, see permission requests and stop a run |
+| [Keyboard shortcuts](keyboard-shortcuts.md) | Keys in the list and the details view |
+| [Settings](settings.md) | Taube home, keyboard presets, mouse, date and time format, columns and themes |
+| [Reports](reports.md) | Record watch events and make a summary |
+| [Troubleshooting](troubleshooting.md) | Messages the monitor shows and what to do about them |
 | [Claude Code plugin](claude-code-plugin.md) <Badge type="warning" text="experimental" /> | The session pane inside Claude Code |
 
 ## Tour
