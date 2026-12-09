@@ -1,9 +1,34 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { defineConfig } from "vitepress";
+import { inOrder, sourceOf } from "../scripts/sources.ts";
 
 const site = "https://taube.losoft.dev";
 const description =
   "Taube lets your coding agents hand tasks to each other. Ask once in Codex, Claude Code or Grok Build and get the answers back in the same conversation.";
 const experimental = ' <span class="VPBadge warning">experimental</span>';
+
+// The sidebar of a manual lists the guides that the sync copied, so a guide
+// added in its repository appears without a change here.
+function guideItems(section: "taube" | "monitor") {
+  const source = sourceOf(section);
+  if (!source) return [];
+  const folder = resolve(import.meta.dirname, "..", section);
+  const copied = readdirSync(folder).filter(
+    (file) => file.endsWith(".md") && file !== "index.md" && file !== "changelog.md",
+  );
+  return inOrder(copied, source.order).map((file) => {
+    const text = readFileSync(resolve(folder, file), "utf8");
+    const title = /^# (.+?)(?: <Badge.*)?$/m.exec(text)?.[1] ?? file;
+    const marked = source.experimental.some(
+      (note) => note.guide === file && note.heading.startsWith("# "),
+    );
+    return {
+      text: marked ? `${title}${experimental}` : title,
+      link: `/${section}/${file.replace(/\.md$/, "")}`,
+    };
+  });
+}
 
 export default defineConfig({
   lang: "en",
@@ -66,10 +91,7 @@ export default defineConfig({
           text: "Taube manual",
           items: [
             { text: "Overview", link: "/taube/" },
-            { text: "Installation", link: "/taube/installation" },
-            { text: "CLI reference", link: "/taube/cli" },
-            { text: "Resume a native session", link: "/taube/resume" },
-            { text: "Surface discovery", link: "/taube/discovery-notes" },
+            ...guideItems("taube"),
             {
               text: `Remote hosts${experimental}`,
               link: "/taube/cli#remote-hosts",
@@ -92,11 +114,7 @@ export default defineConfig({
           text: "Taube Monitor manual",
           items: [
             { text: "Overview", link: "/monitor/" },
-            { text: "Terminal monitor", link: "/monitor/terminal-monitor" },
-            {
-              text: `Claude Code plugin${experimental}`,
-              link: "/monitor/claude-code-plugin",
-            },
+            ...guideItems("monitor"),
             { text: "Changelog", link: "/monitor/changelog" },
           ],
         },

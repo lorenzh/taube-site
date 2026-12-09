@@ -13,7 +13,7 @@ The guides and changelogs are not stored here. The build copies them from the tw
 | Section | Source |
 | --- | --- |
 | `/taube/` | `plugins/taube/skills/taube-docs/references/` and `CHANGELOG.md` in `lorenzh/taube` |
-| `/monitor/` | `docs/terminal-monitor.md`, `docs/claude-code-plugin.md` and `CHANGELOG.md` in `lorenzh/taube-monitor` |
+| `/monitor/` | the guides in `docs/` and `CHANGELOG.md` in `lorenzh/taube-monitor` |
 
 To change a guide, edit it in its own repository. "Edit this page on GitHub" on every page leads to the right file.
 
@@ -39,9 +39,11 @@ bun run check    # type check the config and scripts
 
 ## Add or remove a guide
 
-1. List the file in [scripts/sources.ts](scripts/sources.ts).
-2. Add it to the sidebar in [.vitepress/config.ts](.vitepress/config.ts).
-3. Link it from the overview page of its manual, `taube/index.md` or `monitor/index.md`.
+Every Markdown file in a guides folder is published and appears in the sidebar of its manual, with the first heading as its title. Nothing in this repository has to change for a new guide.
+
+- To set its place in the sidebar, add the file to `order` in [scripts/sources.ts](scripts/sources.ts). Unlisted guides follow in alphabetical order.
+- To keep a file of the folder off the site, add it to `exclude`.
+- Link important guides from the overview page of the manual, `taube/index.md` or `monitor/index.md`.
 
 ## Deployment
 
