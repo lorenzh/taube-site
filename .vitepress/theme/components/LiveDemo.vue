@@ -45,15 +45,15 @@ const scenarios: Scenario[] = [
     prompt:
       "Get a cross-family review of this branch with Taube. Fix what holds up, then have the same reviewer check the fixes.",
     rows: [
-      { name: "review-1", agent: "codex", duration: 148 },
-      { name: "review-2", agent: "codex", duration: 41 },
+      { name: "review-1", agent: "grok", duration: 148 },
+      { name: "review-2", agent: "grok", duration: 41 },
     ],
     steps: [
       { wait: 700, kind: "skill", text: "taube-cross-family-review" },
-      { wait: 900, kind: "tool", text: "taube dispatch codex --request-id review-1", start: [0] },
+      { wait: 900, kind: "tool", text: "taube dispatch grok --request-id review-1", start: [0] },
       { wait: 2600, kind: "note", text: "2 findings. parser.ts:88 drops a trailing comma; empty input has no test. Both hold up, fixing.", finish: [0] },
       { wait: 2200, kind: "tool", text: "taube dispatch --session … --request-id review-2", start: [1] },
-      { wait: 2000, kind: "answer", text: "Clean verdict in round 2. Codex reviewed it, a different model family than mine. Both fixes are in, 86 tests pass.", finish: [1] },
+      { wait: 2000, kind: "answer", text: "Clean verdict in round 2. Grok reviewed it, a different model family than mine. Both fixes are in, 86 tests pass.", finish: [1] },
     ],
   },
   {
