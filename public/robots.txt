@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://taube.losoft.dev/sitemap.xml

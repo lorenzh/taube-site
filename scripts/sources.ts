@@ -1,31 +1,52 @@
 export type Source = {
   // Section of the site, also the folder the guides are copied to.
   section: "taube" | "monitor";
+  name: string;
   repository: string;
+  package: string;
   // Environment variable that names a local checkout.
   checkoutEnv: string;
   defaultCheckout: string;
   // Folder of the user guides inside the repository.
   guides: string;
-  // Guides to publish, in sidebar order. All files of the folder if absent.
+  // Guides to publish. All Markdown files of the folder if absent.
   only?: string[];
-  // Images for the landing pages, relative to the repository root.
+  // Images for the site's own pages, relative to the repository root.
   images: string[];
+  // Headings of experimental features. The site adds a notice below each.
+  experimental: { guide: string; heading: string; feature: string }[];
 };
 
 export const sources: Source[] = [
   {
     section: "taube",
+    name: "Taube",
     repository: "lorenzh/taube",
+    package: "@losoft/taube",
     checkoutEnv: "TAUBE_DIR",
     defaultCheckout: "../taube",
     guides: "plugins/taube/skills/taube-docs/references",
     only: ["installation.md", "cli.md", "resume.md", "discovery-notes.md"],
-    images: ["docs/logo.svg", "docs/how-it-works.png", "docs/monitor.png"],
+    images: [
+      "docs/logo.svg",
+      "docs/how-it-works.png",
+      "docs/monitor.png",
+      "docs/social-preview.png",
+    ],
+    experimental: [
+      { guide: "cli.md", heading: "## Remote hosts", feature: "Remote hosts are" },
+      {
+        guide: "installation.md",
+        heading: "## Install on a remote host",
+        feature: "Remote hosts are",
+      },
+    ],
   },
   {
     section: "monitor",
+    name: "Taube Monitor",
     repository: "lorenzh/taube-monitor",
+    package: "@losoft/taube-monitor",
     checkoutEnv: "TAUBE_MONITOR_DIR",
     defaultCheckout: "../taube-monitor",
     guides: "docs",
@@ -36,9 +57,21 @@ export const sources: Source[] = [
       "docs/details.png",
       "docs/monitor-demo.gif",
     ],
+    experimental: [
+      {
+        guide: "claude-code-plugin.md",
+        heading: "# Claude Code plugin",
+        feature: "The Claude Code plugin is",
+      },
+    ],
   },
 ];
 
 export function sourceOf(section: string) {
   return sources.find((source) => source.section === section);
+}
+
+export function checkoutOf(source: Source, root: string) {
+  const path = process.env[source.checkoutEnv] ?? source.defaultCheckout;
+  return path.startsWith("/") ? path : `${root}/${path}`;
 }
