@@ -33,9 +33,16 @@ export const sources: Source[] = [
       "getting-started.md",
       "installation.md",
       "concepts.md",
-      "cli.md",
+      "parallel-jobs.md",
+      "follow-ups.md",
       "resume.md",
+      "permissions.md",
+      "configuration.md",
+      "remote-hosts.md",
       "discovery-notes.md",
+      "test-adapter.md",
+      "troubleshooting.md",
+      "cli.md",
     ],
     images: [
       "docs/logo.svg",
@@ -44,6 +51,7 @@ export const sources: Source[] = [
       "docs/social-preview.png",
     ],
     experimental: [
+      { guide: "remote-hosts.md", heading: "# Remote hosts", feature: "Remote hosts are" },
       { guide: "cli.md", heading: "## Remote hosts", feature: "Remote hosts are" },
       {
         guide: "installation.md",
