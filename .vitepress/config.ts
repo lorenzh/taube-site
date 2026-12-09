@@ -133,6 +133,7 @@ export default defineConfig({
           text: "Use cases",
           items: [
             { text: "Overview", link: "/use-cases/" },
+            { text: "Build from a spec", link: "/use-cases/spec-to-code" },
             { text: "Get a second opinion", link: "/use-cases/second-opinion" },
             { text: "Split work among agents", link: "/use-cases/parallel-work" },
             { text: "Compare agents on one task", link: "/use-cases/compare-agents" },

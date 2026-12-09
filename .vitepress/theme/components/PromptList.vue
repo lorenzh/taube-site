@@ -1,30 +1,47 @@
 <script setup lang="ts">
-// Prompts from the Taube README, each linked to its use case.
+// One prompt per skill the Taube plugin ships, each linked to its page.
 const prompts = [
   {
+    want: "To build from a spec",
+    say: "Implement docs/specs/rate-limit.md with Taube. Let Codex and Grok compete, each in its own worktree. Judge both against the acceptance criteria and keep the winner.",
+    skill: "taube-orchestrating",
+    href: "/use-cases/spec-to-code",
+  },
+  {
     want: "A second opinion",
-    say: "Use Taube to let Grok review this diff. Fix what it finds, then ask it to check again.",
+    say: "Get a cross-family review of this branch with Taube. Fix what holds up, then have the same reviewer check the fixes.",
+    skill: "taube-cross-family-review",
     href: "/use-cases/second-opinion",
   },
   {
     want: "Parallel work",
-    say: "Split this refactoring into three jobs and run them with Taube, each in its own worktree.",
+    say: "Orchestrate this with Taube: split the migration into independent jobs, one worktree each. Verify every result before you integrate.",
+    skill: "taube-orchestrating",
     href: "/use-cases/parallel-work",
   },
   {
     want: "To compare agents",
-    say: "Send this bug to Codex, Claude and Grok as one Taube group and compare their answers.",
+    say: "Send this flaky test to Codex, Claude and Grok as one Taube group. Compare their diagnoses and say which one you would trust.",
+    skill: "taube-dispatch",
     href: "/use-cases/compare-agents",
   },
   {
     want: "A follow-up",
     say: "Tell the Taube job `review` to also check the migration tests.",
+    skill: "taube-dispatch",
     href: "/use-cases/steer-a-running-job",
   },
   {
     want: "A status",
     say: "Which Taube jobs are still running? Collect the finished results.",
+    skill: "taube-collect",
     href: "/use-cases/steer-a-running-job#ask-for-the-status",
+  },
+  {
+    want: "An explanation",
+    say: "How does Taube continue a conversation that has already ended?",
+    skill: "taube-docs",
+    href: "/taube/resume",
   },
 ];
 </script>
@@ -35,6 +52,7 @@ const prompts = [
       <a :href="prompt.href">
         <span class="want">{{ prompt.want }}</span>
         <span class="line"><span aria-hidden="true">&gt; </span>{{ prompt.say }}</span>
+        <span class="skill">{{ prompt.skill }}</span>
       </a>
     </li>
   </ul>
@@ -60,13 +78,18 @@ const prompts = [
 }
 @media (min-width: 720px) {
   .prompts a {
-    grid-template-columns: 11rem 1fr;
+    grid-template-columns: 10rem 1fr auto;
     align-items: baseline;
   }
 }
 .want {
   color: var(--vp-c-text-2);
   font-size: 14px;
+}
+.skill {
+  color: var(--vp-c-text-3);
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
 }
 .line {
   color: var(--vp-c-text-1);

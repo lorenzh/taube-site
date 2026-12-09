@@ -9,7 +9,7 @@ A model tends to miss the same things when it reviews its own work. With Taube, 
 
 <div class="say">
 
-> Use Taube to let Grok review this diff. Fix what it finds, then ask it to check again.
+> Get a cross-family review of this branch with Taube. Fix what holds up, then have the same reviewer check the fixes.
 
 </div>
 

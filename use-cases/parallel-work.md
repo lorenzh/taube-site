@@ -9,7 +9,7 @@ A large task often has parts that do not depend on each other: an API change, it
 
 <div class="say">
 
-> Split this refactoring into three jobs and run them with Taube, each in its own worktree.
+> Orchestrate this with Taube: split the migration into independent jobs, one worktree each. Verify every result before you integrate.
 
 </div>
 
