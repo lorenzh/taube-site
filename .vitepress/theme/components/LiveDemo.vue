@@ -41,19 +41,21 @@ const scenarios: Scenario[] = [
   },
   {
     tab: "Review",
-    host: "claude",
+    host: "codex",
     prompt:
-      "Get a cross-family review of this branch with Taube. Fix what holds up, then have the same reviewer check the fixes.",
+      "Get a cross-family review of this branch with Taube: Claude and Grok, in parallel. Fix what holds up.",
     rows: [
-      { name: "review-1", agent: "grok", duration: 148 },
-      { name: "review-2", agent: "grok", duration: 41 },
+      { name: "review-claude", agent: "claude", duration: 163 },
+      { name: "review-grok", agent: "grok", duration: 148 },
     ],
     steps: [
       { wait: 700, kind: "skill", text: "taube-cross-family-review" },
-      { wait: 900, kind: "tool", text: "taube dispatch grok --request-id review-1", start: [0] },
-      { wait: 2600, kind: "note", text: "2 findings. parser.ts:88 drops a trailing comma; empty input has no test. Both hold up, fixing.", finish: [0] },
-      { wait: 2200, kind: "tool", text: "taube dispatch --session … --request-id review-2", start: [1] },
-      { wait: 2000, kind: "answer", text: "Clean verdict in round 2. Grok reviewed it, a different model family than mine. Both fixes are in, 86 tests pass.", finish: [1] },
+      { wait: 900, kind: "tool", text: "taube dispatch claude --request-id review-claude", start: [0] },
+      { wait: 500, kind: "tool", text: "taube dispatch grok --request-id review-grok", start: [1] },
+      { wait: 2200, finish: [1] },
+      { wait: 900, kind: "tool", text: "taube sessions wait · 2/2 finished", finish: [0] },
+      { wait: 1400, kind: "note", text: "Claude: parser.ts:88 drops a trailing comma. Grok: empty input has no test. Both hold up." },
+      { wait: 2200, kind: "answer", text: "Fixed both findings and added the missing test; 86 tests pass. Two model families other than mine reviewed this branch." },
     ],
   },
   {
@@ -330,7 +332,7 @@ show(0);
   margin-left: auto;
 }
 .pane-body {
-  height: 340px;
+  height: 364px;
   padding: 16px;
   overflow: hidden;
 }

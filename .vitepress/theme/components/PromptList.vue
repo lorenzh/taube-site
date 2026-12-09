@@ -9,7 +9,7 @@ const prompts = [
   },
   {
     want: "A second opinion",
-    say: "Get a cross-family review of this branch with Taube. Fix what holds up, then have the same reviewer check the fixes.",
+    say: "Get a cross-family review of this branch with Taube: Claude and Grok, in parallel. Fix what holds up.",
     skill: "taube-cross-family-review",
     href: "/use-cases/second-opinion",
   },
