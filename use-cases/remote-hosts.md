@@ -25,6 +25,7 @@ Your laptop does not have to carry every agent. Taube can start a job on another
 - **Remote jobs cannot ask you for permissions.** A remote dispatch requires the permission mode `deny`, so allow what the job needs up front.
 - **Pass only committed, fetchable refs.** The host fetches from the repository URL, not from your working copy.
 - **Keep the host name from the receipt.** Later commands for that job need `--host NAME`.
+- **Watch remote jobs in Taube Monitor.** With the host configured, the monitor lists its sessions next to your local ones, with a **Host** column and a host overview. See [remote hosts in Taube Monitor](/monitor/#remote-hosts).
 
 ## Under the hood
 

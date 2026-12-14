@@ -65,7 +65,7 @@ Each agent needs its own sign-in. Besides these, Taube starts any agent of the A
 
 ## Taube Monitor
 
-Open a second terminal and see who works on what. Read each conversation live, compare the answers of a group side by side, reply to an agent, redirect a running turn or stop a job.
+Open a second terminal and see who works on what. Read each conversation live, compare the answers of a group side by side, reply to an agent, redirect a running turn or stop a job. With remote hosts configured <Badge type="warning" text="experimental" />, it watches those sessions too, next to your local ones.
 
 ![Taube Monitor tour: session list, group comparison, session details and search](/img/monitor/monitor-demo.gif)
 
@@ -84,6 +84,7 @@ The demo shows sample sessions and needs no Taube setup. [Taube Monitor manual](
   <div><dt><a href="/taube/configuration#limit-concurrent-sessions">A queue</a></dt><dd>Limit how many agents run at once. Extra jobs wait until a slot is free.</dd></div>
   <div><dt><a href="/taube/cli">A CLI for scripts</a></dt><dd>The plugins call the <code>taube</code> CLI. You can use it directly.</dd></div>
   <div><dt><a href="/use-cases/remote-hosts">Other machines</a> <Badge type="warning" text="experimental" /></dt><dd>Run jobs on other machines over SSH, or let Taube pick a free host.</dd></div>
+  <div><dt><a href="/taube/workflow">Workflows</a></dt><dd>Write a multi-step job once as a JSON workflow, with retries, parallel spreads and loops.</dd></div>
 </dl>
 
 <p class="home-end">Taube and Taube Monitor are open source under the MIT license and pre-1.0: commands and behavior can still change between releases. <a href="/community">Community and contributing</a> · <a href="/faq">FAQ</a> · <a href="/taube/changelog">Changelog</a></p>

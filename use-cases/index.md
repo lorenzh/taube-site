@@ -14,6 +14,7 @@ Each page shows a situation, what to ask your agent and what happens then.
   <InfoCard label="Choice" title="Compare agents on one task" href="/use-cases/compare-agents">Several agents get the same brief. You compare the answers and pick one.</InfoCard>
   <InfoCard label="Control" title="Steer a running job" href="/use-cases/steer-a-running-job">Follow up, redirect, stop, or continue a conversation that has ended.</InfoCard>
   <InfoCard label="Capacity" title="Run jobs on other machines" href="/use-cases/remote-hosts">Jobs run over SSH on a build machine, or on whichever host is free.</InfoCard>
+  <InfoCard label="Automate" title="Run a repeatable workflow" href="/use-cases/run-a-workflow">Write a multi-step job once as a workflow, with retries, parallel spreads and loops.</InfoCard>
 </CardGrid>
 
 New to Taube? [Get started](/start) first.
