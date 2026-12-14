@@ -18,6 +18,7 @@ Taube lets your coding agents hand tasks to each other. Ask once in Codex, Claud
 | [Permissions](permissions.md) | Sign-in, allowances up front and answering a live request |
 | [Configuration](configuration.md) | Dispatch defaults and the limit on concurrent sessions |
 | [Remote hosts](remote-hosts.md) <Badge type="warning" text="experimental" /> | SSH hosts, automatic placement and remote results |
+| [Workflows](workflow.md) | Write, validate and run a multi-step JSON workflow with spreads, loops and checkpoints |
 | [Surface discovery](discovery-notes.md) | Adapter discovery and installation |
 | [Test adapter](test-adapter.md) | Try Taube with the local test adapter, without a real agent |
 | [Troubleshooting](troubleshooting.md) | Messages Taube prints, their cause and what to do |

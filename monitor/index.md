@@ -34,6 +34,10 @@ Taube Monitor shows your Taube sessions live in the terminal: the session list, 
 
 ![Session details with context usage, caller, worktree, the prompt, an expanded tool group and the answer](/img/monitor/details.png)
 
+## Remote hosts <Badge type="warning" text="experimental" />
+
+With [remote hosts](/taube/remote-hosts) configured, Taube Monitor watches each one next to your local sessions. A **Host** column appears in the list; cycle the host filter with **Alt+h** and open the host overview with **Alt+o** for reachability, compatibility, load and free capacity. A disconnected host keeps its last known rows until its watch reconnects, and other hosts keep updating.
+
 Taube Monitor is pre-1.0. See the [changelog](changelog.md) for released changes.
 
 Source code and issues: [lorenzh/taube-monitor](https://github.com/lorenzh/taube-monitor) · Package: [@losoft/taube-monitor](https://www.npmjs.com/package/@losoft/taube-monitor)
