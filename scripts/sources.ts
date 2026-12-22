@@ -39,6 +39,7 @@ export const sources: Source[] = [
       "permissions.md",
       "configuration.md",
       "remote-hosts.md",
+      "workflow.md",
       "discovery-notes.md",
       "test-adapter.md",
       "troubleshooting.md",

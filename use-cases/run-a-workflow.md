@@ -16,6 +16,7 @@ A JSON workflow can repeat a review after each repair or run the same check acro
 
 ## Good to know
 
+- **Find a saved workflow.** Use `taube workflow list` to discover definitions and `taube workflow show NAME` to inspect the file, settings and steps before dispatch.
 - **Validate before you run.** `taube workflow validate FILE` reports invalid names and unavailable targets. It warns when the estimated dispatch count exceeds the configured limit.
 - **A loop re-reviews until ready.** A `repeat` step runs its body each round and tests `until`; carry findings between rounds in `state`.
 - **A spread fans one prompt out over a list.** Each element gets its own conversation; the join reports which succeeded and which failed, matched back to their item.
@@ -60,5 +61,7 @@ A loop that reviews a README for broken links until the reviewer reports it read
 taube workflow validate review-fix.json --cwd . --accept-edits
 taube workflow run review-fix.json --cwd . --accept-edits
 ```
+
+For a detached run, open [workflow details](/monitor/terminal-monitor#workflow-details) in Taube Monitor and press **t** to switch between Tree, Graph and Journal. If the workflow ends with a choice, use `taube workflow decision RUN --wait` to [collect the decision](/taube/workflow#collect-a-terminal-decision) before starting the next run.
 
 Details: [workflow reference](/taube/workflow).

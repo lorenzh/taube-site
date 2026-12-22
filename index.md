@@ -65,7 +65,7 @@ Each agent needs its own sign-in. Besides these, Taube starts any agent of the A
 
 ## Taube Monitor
 
-Open a second terminal and see who works on what. Read each conversation live, compare the answers of a group side by side, reply to an agent, redirect a running turn or stop a job. With remote hosts configured <Badge type="warning" text="experimental" />, it watches those sessions too, next to your local ones.
+Open a second terminal and see who works on what. Read each conversation live, compare the answers of a group side by side, reply to an agent, redirect a running turn or stop a job. With remote hosts connected <Badge type="warning" text="experimental" />, it watches those sessions too, next to your local ones.
 
 ![Taube Monitor tour: session list, group comparison, session details and search](/img/monitor/monitor-demo.gif)
 
