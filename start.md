@@ -56,7 +56,7 @@ You can also call a skill by name. In Codex, type `$` and pick `taube-dispatch`.
 
 ## 3. Watch it work
 
-Open Taube Monitor in a second terminal. It needs [Bun](https://bun.sh/) 1.4.2 or later.
+Open Taube Monitor in a second terminal. It runs with the same Node.js installation as Taube.
 
 ```sh
 npx @losoft/taube-monitor

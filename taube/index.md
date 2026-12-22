@@ -15,10 +15,10 @@ Taube lets your coding agents hand tasks to each other. Ask once in Codex, Claud
 | [Parallel jobs](parallel-jobs.md) | Background jobs, groups, waiting and collecting results |
 | [Follow-ups](follow-ups.md) | Send more to a conversation, queue a turn, interrupt a running one |
 | [Resume a native session](resume.md) | Resuming completed work and continuing failed or interrupted runs |
-| [Permissions](permissions.md) | Sign-in, allowances up front and answering a live request |
-| [Configuration](configuration.md) | Dispatch defaults and the limit on concurrent sessions |
-| [Remote hosts](remote-hosts.md) <Badge type="warning" text="experimental" /> | SSH hosts, automatic placement and remote results |
-| [Workflows](workflow.md) | Write, validate and run a multi-step JSON workflow with spreads, loops and checkpoints |
+| [Permissions](permissions.md) | Choose session and permission modes, approve tools and answer agent questions |
+| [Configuration](configuration.md) | Dispatch defaults, concurrency limits and external MCP servers |
+| [Remote hosts](remote-hosts.md) <Badge type="warning" text="experimental" /> | Check SSH hosts, send a local commit and retrieve a branch |
+| [Workflows](workflow.md) | Discover named workflows, validate steps, follow runs and collect decisions |
 | [Surface discovery](discovery-notes.md) | Adapter discovery and installation |
 | [Test adapter](test-adapter.md) | Try Taube with the local test adapter, without a real agent |
 | [Troubleshooting](troubleshooting.md) | Messages Taube prints, their cause and what to do |

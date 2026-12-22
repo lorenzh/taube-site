@@ -12,7 +12,8 @@ Taube Monitor shows your Taube sessions live in the terminal: the session list, 
 | Guide | What it covers |
 | --- | --- |
 | [Terminal monitor](terminal-monitor.md) | Install, start and choose which sessions you see |
-| [Read sessions](reading-sessions.md) | The session list, group comparison, session details and transcripts |
+| [Workflow details](terminal-monitor.md#workflow-details) | Follow local runs through the tree, graph and journal |
+| [Read sessions](reading-sessions.md) | Compare groups, spot quiet runs and inspect context, costs and branch delivery |
 | [Act on sessions](acting-on-sessions.md) | Reply, interrupt a running turn, see permission requests and stop a run |
 | [Keyboard shortcuts](keyboard-shortcuts.md) | Keys in the list and the details view |
 | [Settings](settings.md) | Taube home, keyboard presets, mouse, date and time format, columns and themes |
@@ -36,7 +37,9 @@ Taube Monitor shows your Taube sessions live in the terminal: the session list, 
 
 ## Remote hosts <Badge type="warning" text="experimental" />
 
-With [remote hosts](/taube/remote-hosts) configured, Taube Monitor watches each one next to your local sessions. A **Host** column appears in the list; cycle the host filter with **Alt+h** and open the host overview with **Alt+o** for reachability, compatibility, load and free capacity. A disconnected host keeps its last known rows until its watch reconnects, and other hosts keep updating.
+Taube Monitor follows sessions on [remote hosts](/taube/remote-hosts) with an open Taube connection. Connect in your terminal with `taube hosts connect NAME`. The monitor never opens SSH connections itself.
+
+Use **Alt+h** to cycle through connected hosts. Press **Alt+o** to check capacity or find the recovery command for a disconnected host. Its last rows stay visible as [stale sessions](reading-sessions.md#sessions-across-hosts) while other hosts keep updating.
 
 Taube Monitor is pre-1.0. See the [changelog](changelog.md) for released changes.
 

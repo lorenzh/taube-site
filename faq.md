@@ -23,7 +23,7 @@ Taube itself needs none. Each agent you hand work to needs its own sign-in, the 
 
 ## What do I need to install?
 
-Node.js 22.13 or later and npm for Taube. Taube Monitor also needs [Bun](https://bun.sh/) 1.4.2 or later. See [get started](/start).
+Both Taube and Taube Monitor run with Node.js 22.13 or later and npm. The monitor includes Taube, so you can try the demo without installing the CLI separately. See [get started](/start).
 
 ## Can I use Taube without a plugin?
 
