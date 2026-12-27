@@ -16,21 +16,21 @@ A model tends to miss the same things when it reviews its own work. With Taube, 
 ## What happens
 
 1. Your agent looks up which agents are available and picks a reviewer from a different model family.
-2. It starts a fresh conversation with the reviewer and hands over the revisions to compare, the acceptance criteria and the commands that verify the change.
-3. The reviewer answers with findings, each with a location and evidence, or with an explicit clean verdict.
-4. Your agent checks the findings against the code and fixes what holds up.
-5. It sends the fixes back to the same reviewer conversation, so the reviewer rechecks with its earlier context.
-6. The rounds end on a clean verdict, a blocker or the limit you agreed on.
+2. It starts a new conversation with the reviewer. The reviewer gets the two versions to compare, the acceptance criteria and the commands to check the change with.
+3. The reviewer answers with its findings, each with the place in the code and the evidence. If it found nothing, it says so.
+4. Your agent checks the findings against the code and fixes the ones that are right.
+5. It sends the fixes back to the same conversation. The reviewer still knows what it found and checks again.
+6. This repeats until the reviewer has nothing left, something blocks the work or the limit you agreed on is reached.
 
-The `taube-cross-family-review` skill carries these steps. Your agent picks it when you ask for an independent review.
+These steps are in the `taube-cross-family-review` skill. Your agent uses it when you ask for an independent review.
 
 ## Good to know
 
-- **Ask two reviewers.** Name two agents from different model families, as in the prompt above. They review in parallel, each in its own conversation, and each rechecks the fixes there.
-- **Keep the review read-only.** A reviewer needs to read, search and run the checks, not to edit. See [permissions](/best-practices#permissions).
-- **Name what "good" means.** A review against acceptance criteria and test commands finds more than "have a look".
-- **Check that the families differ.** Taube records the model each run reported. Your agent reads it before it calls the verdict independent.
-- **Watch it.** In [Taube Monitor](/monitor/), the review appears as its own session next to the implementation.
+- **Ask two reviewers.** Name two agents from different model families, like in the prompt above. They work at the same time, each in its own conversation, and both check the fixes.
+- **Keep the review read-only.** A reviewer has to read, search and run the checks. It doesn't have to edit. See [permissions](/best-practices#permissions).
+- **Say what "good" means.** Give the reviewer acceptance criteria and test commands instead of "have a look".
+- **Check that the families differ.** Taube records the model each run reported, so your agent can check that the review really came from another family.
+- **Watch it.** In [Taube Monitor](/monitor/) the review shows up as its own session, next to the implementation.
 
 ## Under the hood
 

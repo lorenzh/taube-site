@@ -1,11 +1,11 @@
 ---
 title: Compare agents on one task
-description: Send the same brief to several agents as one group and compare their answers.
+description: Ask several agents the same question at once and compare their answers.
 ---
 
 # Compare agents on one task
 
-For a hard bug or a design question, one answer is a guess and three answers are a comparison. A Taube group sends the same brief to several agents at once.
+Stuck on a bug, or not sure about a design? Ask several agents the same question and compare what they say. Taube calls this a group: one prompt that goes to all of them at once.
 
 <div class="say">
 
@@ -15,23 +15,23 @@ For a hard bug or a design question, one answer is a guess and three answers are
 
 ## What happens
 
-1. Your agent starts one group. Every member gets the same prompt.
-2. Each member works on its own. If the members may edit files, each one gets its own worktree from the same starting commit.
-3. Your agent waits for the group and reads the answers in order.
-4. It compares them and reports where they agree and where they differ.
-5. You choose the winner. The other worktrees can be removed.
+1. Your agent starts a group. Every agent in it gets the same prompt.
+2. They work on their own and don't see each other's answers. If they're allowed to edit files, each one gets its own worktree from the same commit.
+3. Your agent waits for all of them and reads the answers.
+4. It tells you where they agree and where they don't.
+5. You pick one. The other worktrees can be removed.
 
 ## See the answers side by side
 
-[Taube Monitor](/monitor/) shows a group as one entry in the session list. Its details page puts the latest answers of the members next to each other.
+In [Taube Monitor](/monitor/) a group is one entry in the list. Open it to see the latest answers next to each other.
 
 ![Group details comparing the latest answers of three agents side by side](/img/monitor/compare.png)
 
 ## Good to know
 
-- **A failed member does not end the group.** The wait reports how many members completed, failed or were interrupted.
-- **Compare models only when the agent reported them.** Taube marks where a model name comes from.
-- **Save the answers.** `--result-dir` writes one file per member.
+- **If one agent fails, the others carry on.** At the end you see how many completed, failed or were interrupted.
+- **Check which model really answered.** Taube shows whether a model name was reported by the agent or only requested. Compare models only when the agent reported them.
+- **Keep the answers.** `--result-dir` writes one file per agent.
 
 ## Under the hood
 
