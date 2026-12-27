@@ -1,27 +1,37 @@
 import type { Theme } from "vitepress";
-import DefaultTheme from "vitepress/theme";
-import { h } from "vue";
+import { useData } from "vitepress";
+import DefaultTheme from "vitepress/theme-without-fonts";
+import { defineComponent, h } from "vue";
 import AgentList from "./components/AgentList.vue";
 import CardGrid from "./components/CardGrid.vue";
+import FamilyBar from "./components/FamilyBar.vue";
+import HomeEnd from "./components/HomeEnd.vue";
+import HomeHero from "./components/HomeHero.vue";
 import InfoCard from "./components/InfoCard.vue";
-import LiveDemo from "./components/LiveDemo.vue";
 import PromptList from "./components/PromptList.vue";
-import ReleaseLine from "./components/ReleaseLine.vue";
-import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/onest";
 import "@fontsource-variable/jetbrains-mono";
+import "./palette.css";
+import "./base/base.css";
 import "./custom.css";
+
+const Layout = defineComponent(() => {
+  const { frontmatter } = useData();
+  return () =>
+    h(DefaultTheme.Layout, null, {
+      "layout-top": () => h(FamilyBar),
+      "home-hero-before": () => h(HomeHero),
+      "layout-bottom": () => (frontmatter.value.layout === "home" ? h(HomeEnd) : null),
+    });
+});
 
 export default {
   extends: DefaultTheme,
-  Layout: () =>
-    h(DefaultTheme.Layout, null, {
-      "home-hero-actions-after": () => h(ReleaseLine),
-    }),
+  Layout,
   enhanceApp({ app }) {
     app.component("AgentList", AgentList);
     app.component("CardGrid", CardGrid);
     app.component("InfoCard", InfoCard);
-    app.component("LiveDemo", LiveDemo);
     app.component("PromptList", PromptList);
   },
 } satisfies Theme;

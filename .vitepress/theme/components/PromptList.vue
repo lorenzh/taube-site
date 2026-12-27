@@ -1,47 +1,35 @@
 <script setup lang="ts">
-// One prompt per skill the Taube plugin ships, each linked to its page.
+// Prompts for the most common uses, each linked to its page.
 const prompts = [
   {
-    want: "To build from a spec",
-    say: "Implement docs/specs/rate-limit.md with Taube. Let Codex and Grok compete, each in its own worktree. Judge both against the acceptance criteria and keep the winner.",
-    skill: "taube-orchestrating",
-    href: "/use-cases/spec-to-code",
-  },
-  {
-    want: "A second opinion",
+    want: "Get a second opinion",
     say: "Get a cross-family review of this branch with Taube: Claude and Grok, in parallel. Fix what holds up.",
-    skill: "taube-cross-family-review",
     href: "/use-cases/second-opinion",
   },
   {
-    want: "Parallel work",
+    want: "Split the work",
     say: "Orchestrate this with Taube: split the migration into independent jobs, one worktree each. Verify every result before you integrate.",
-    skill: "taube-orchestrating",
     href: "/use-cases/parallel-work",
   },
   {
-    want: "To compare agents",
+    want: "Build from a spec",
+    say: "Implement docs/specs/rate-limit.md with Taube. Let Codex and Grok compete, each in its own worktree. Judge both against the acceptance criteria and keep the winner.",
+    href: "/use-cases/spec-to-code",
+  },
+  {
+    want: "Compare agents",
     say: "Send this flaky test to Codex, Claude and Grok as one Taube group. Compare their diagnoses and say which one you would trust.",
-    skill: "taube-dispatch",
     href: "/use-cases/compare-agents",
   },
   {
-    want: "A follow-up",
-    say: "Tell the Taube job `review` to also check the migration tests.",
-    skill: "taube-dispatch",
+    want: "Add something later",
+    say: 'Tell the Taube job "review" to also check the migration tests.',
     href: "/use-cases/steer-a-running-job",
   },
   {
-    want: "A status",
+    want: "Ask for the status",
     say: "Which Taube jobs are still running? Collect the finished results.",
-    skill: "taube-collect",
     href: "/use-cases/steer-a-running-job#ask-for-the-status",
-  },
-  {
-    want: "An explanation",
-    say: "How does Taube continue a conversation that has already ended?",
-    skill: "taube-docs",
-    href: "/taube/resume",
   },
 ];
 </script>
@@ -50,9 +38,8 @@ const prompts = [
   <ul class="prompts">
     <li v-for="prompt in prompts" :key="prompt.want">
       <a :href="prompt.href">
-        <span class="want">{{ prompt.want }}</span>
-        <span class="line"><span aria-hidden="true">&gt; </span>{{ prompt.say }}</span>
-        <span class="skill">{{ prompt.skill }}</span>
+        <strong>{{ prompt.want }}</strong>
+        <span>{{ prompt.say }}</span>
       </a>
     </li>
   </ul>
@@ -60,48 +47,48 @@ const prompts = [
 
 <style scoped>
 .prompts {
-  margin: 24px 0 16px;
+  display: grid;
+  gap: 16px;
+  margin: 28px 0 24px;
   padding: 0;
-  border-top: 1px solid var(--vp-c-divider);
   list-style: none;
+}
+@media (min-width: 720px) {
+  .prompts {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 .prompts li {
   margin: 0;
-  border-bottom: 1px solid var(--vp-c-divider);
 }
 .prompts a {
-  display: grid;
-  gap: 4px 24px;
-  padding: 14px 0;
-  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 22px;
+  border-radius: 24px;
+  background: var(--vp-c-bg-soft);
+  color: var(--p-text);
+  font-weight: 400;
   text-decoration: none;
 }
-@media (min-width: 720px) {
-  .prompts a {
-    grid-template-columns: 10rem 1fr auto;
-    align-items: baseline;
-  }
+.prompts strong {
+  color: var(--p-accent);
+  font-weight: 600;
 }
-.want {
-  color: var(--vp-c-text-2);
-  font-size: 14px;
+.prompts span {
+  padding: 12px 18px;
+  border-radius: 4px 20px 20px 20px;
+  background: var(--vp-c-bg);
+  line-height: 1.55;
 }
-.skill {
-  color: var(--vp-c-text-3);
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
+.prompts a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.line {
-  color: var(--vp-c-text-1);
-  font-family: var(--vp-font-family-mono);
-  font-size: 14px;
-  line-height: 1.6;
-}
-.line span {
-  color: var(--vp-c-brand-1);
-}
-.prompts a:hover .line,
-.prompts a:focus-visible .line {
-  color: var(--vp-c-brand-1);
+.prompts a:focus-visible {
+  outline: 3px solid var(--p-accent);
+  outline-offset: 2px;
 }
 </style>

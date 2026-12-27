@@ -15,8 +15,9 @@ defineProps<{ title: string; href?: string; label?: string; quote?: string }>();
 .info-card {
   display: flex;
   flex-direction: column;
-  padding: 18px 0 20px;
-  border-top: 1px solid var(--vp-c-divider);
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: var(--vp-c-bg-soft);
   color: inherit;
   text-decoration: none;
 }
@@ -28,9 +29,9 @@ a.info-card:hover .info-card-title {
 }
 .info-card-label {
   margin-bottom: 6px !important;
-  color: var(--vp-c-brand-1);
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
+  color: var(--p-accent);
+  font-size: 14px;
+  font-weight: 600;
 }
 .info-card-title {
   color: var(--vp-c-text-1);
@@ -50,7 +51,7 @@ a.info-card:hover .info-card-title {
 .info-card-text {
   margin-top: 10px;
   color: var(--vp-c-text-2);
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.55;
 }
 </style>

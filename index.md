@@ -1,37 +1,12 @@
 ---
 layout: home
 title: Taube
-titleTemplate: Coding agents that hand tasks to each other
-
-hero:
-  name: taube
-  text: Your coding agents hand tasks to each other
-  tagline: Ask once in Codex, Claude Code or Grok Build. Your agent sends parts of the work to other agents and brings their answers back into the same conversation.
-  actions:
-    - theme: brand
-      text: Get started
-      link: /start
-    - theme: alt
-      text: Use cases
-      link: /use-cases/
-    - theme: alt
-      text: GitHub
-      link: https://github.com/lorenzh/taube
+titleTemplate: Use one harness to run the others
 ---
-
-<LiveDemo />
-
-## What to ask
-
-*Taube* is German for dove: it carries the messages. You keep talking to the agent you already use. Say what you want and mention Taube; the plugin's skills carry the steps. The right column names the skill each prompt starts.
-
-<PromptList />
-
-[All use cases](/use-cases/) · [Best practices](/best-practices)
 
 ## Install
 
-Taube is a native plugin for Codex, Claude Code and Grok Build. You need Node.js 22.13 or later and npm, and you sign in to each agent you want to hand work to.
+Pick the harness you want to stay in. You need Node.js 22.13 or later with npm, and you have to be signed in to every agent you want to send work to.
 
 ::: code-group
 
@@ -57,34 +32,39 @@ npx skills add lorenzh/taube
 
 Then start a new session and ask in plain words. [Get started](/start) has the details.
 
-## Supported agents
+## What to ask
 
-Each agent needs its own sign-in. Besides these, Taube starts any agent of the Agent Client Protocol (ACP) registry by its ID. [How Taube finds agents](/taube/discovery-notes)
+You keep talking to your agent as before. Say what you want and mention Taube.
 
-<AgentList />
+<PromptList />
 
-## Taube Monitor
+[All use cases](/use-cases/) · [Best practices](/best-practices)
 
-Open a second terminal and see who works on what. Read each conversation live, compare the answers of a group side by side, reply to an agent, redirect a running turn or stop a job. With remote hosts connected <Badge type="warning" text="experimental" />, it watches those sessions too, next to your local ones.
+## Watch them work
+
+Taube Monitor shows who works on what. Open it in a second terminal, read along, answer an agent or stop a job. With remote hosts connected <Badge type="warning" text="experimental" />, it shows those sessions too.
 
 ![Taube Monitor tour: session list, group comparison, session details and search](/img/monitor/monitor-demo.gif)
+
+You can look around first. The demo shows sample sessions and needs no Taube setup. [Taube Monitor manual](/monitor/)
 
 ```sh
 npx @losoft/taube-monitor --demo
 ```
 
-The demo shows sample sessions and needs no Taube setup. [Taube Monitor manual](/monitor/)
+## Who can help
 
-## What else it does
+You need a sign-in for each agent. Taube can also start any other agent from the registry of the Agent Client Protocol (ACP). [How Taube finds agents](/taube/discovery-notes)
+
+<AgentList />
+
+## What else it can do
 
 <dl>
   <div><dt><a href="/use-cases/steer-a-running-job">Steer a running job</a></dt><dd>Send a follow-up, or interrupt an agent and give it a new instruction at once. It keeps its context.</dd></div>
   <div><dt><a href="/use-cases/parallel-work">Separate worktrees</a></dt><dd>Each job can get its own Git worktree and branch, so parallel edits stay apart.</dd></div>
   <div><dt><a href="/best-practices#permissions">Permissions</a></dt><dd>Allow tools up front, or answer an agent's permission requests while it runs.</dd></div>
   <div><dt><a href="/taube/configuration#limit-concurrent-sessions">A queue</a></dt><dd>Limit how many agents run at once. Extra jobs wait until a slot is free.</dd></div>
-  <div><dt><a href="/taube/cli">A CLI for scripts</a></dt><dd>The plugins call the <code>taube</code> CLI. You can use it directly.</dd></div>
   <div><dt><a href="/use-cases/remote-hosts">Other machines</a> <Badge type="warning" text="experimental" /></dt><dd>Run jobs on other machines over SSH, or let Taube pick a free host.</dd></div>
   <div><dt><a href="/taube/workflow">Workflows</a></dt><dd>Write a multi-step job once as a JSON workflow, with retries, parallel spreads and loops.</dd></div>
 </dl>
-
-<p class="home-end">Taube and Taube Monitor are open source under the MIT license and pre-1.0: commands and behavior can still change between releases. <a href="/community">Community and contributing</a> · <a href="/faq">FAQ</a> · <a href="/taube/changelog">Changelog</a></p>

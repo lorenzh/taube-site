@@ -5,7 +5,7 @@ import { inOrder, sourceOf } from "../scripts/sources.ts";
 
 const site = "https://taube.losoft.dev";
 const description =
-  "Taube lets your coding agents hand tasks to each other. Ask once in Codex, Claude Code or Grok Build and get the answers back in the same conversation.";
+  "Stay in your favorite harness and let the others help. Claude Code can ask Codex for a review, or Codex can ask Grok to write the tests.";
 const experimental = ' <span class="VPBadge warning">experimental</span>';
 
 // The sidebar of a manual lists the guides that the sync copied, so a guide
@@ -32,20 +32,22 @@ function guideItems(section: "taube" | "monitor") {
 
 // public/og.png, rendered from scripts/share-image/og.html.
 const shareImageAlt =
-  "Taube: your coding agents hand tasks to each other. A Taube Monitor window lists four jobs run by Claude, Grok and Codex. taube.losoft.dev";
+  "Taube: use one harness to run the others. A pigeon folded from paper with a letter in its red backpack. taube.losoft.dev";
 
 export default defineConfig({
   lang: "en",
   title: "Taube",
   description,
-  appearance: "dark",
+  appearance: true,
   cleanUrls: true,
   srcExclude: ["README.md", "AGENTS.md", "CLAUDE.md", "sources/**"],
   sitemap: { hostname: site },
   lastUpdated: false,
   head: [
-    ["link", { rel: "icon", type: "image/svg+xml", href: "/img/taube/logo.svg" }],
-    ["meta", { name: "theme-color", content: "#16161e" }],
+    ["link", { rel: "icon", type: "image/png", href: "/brand/icon.png" }],
+    ["link", { rel: "apple-touch-icon", href: "/brand/apple-touch-icon.png" }],
+    ["meta", { name: "theme-color", content: "#f1eefc", media: "(prefers-color-scheme: light)" }],
+    ["meta", { name: "theme-color", content: "#1b1733", media: "(prefers-color-scheme: dark)" }],
     ["meta", { property: "og:type", content: "website" }],
     ["meta", { property: "og:site_name", content: "Taube" }],
     ["meta", { property: "og:image", content: `${site}/og.png` }],
@@ -70,29 +72,28 @@ export default defineConfig({
     ];
   },
   themeConfig: {
-    logo: "/img/taube/logo.svg",
+    logo: "/brand/taube-logo.webp",
     nav: [
       { text: "Get started", link: "/start" },
       { text: "Use cases", link: "/use-cases/", activeMatch: "^/use-cases/" },
-      { text: "Best practices", link: "/best-practices" },
       {
-        text: "Manuals",
-        activeMatch: "^/(taube|monitor)/",
+        text: "Docs",
+        activeMatch: "^/(taube|monitor|best-practices|faq)",
         items: [
           { text: "Taube", link: "/taube/" },
           { text: "Taube Monitor", link: "/monitor/" },
+          { text: "Best practices", link: "/best-practices" },
+          { text: "FAQ", link: "/faq" },
         ],
       },
       {
         text: "Project",
         items: [
-          { text: "FAQ", link: "/faq" },
           { text: "Community", link: "/community" },
-          { text: "losoft.dev", link: "https://losoft.dev" },
-          { text: "Imprint", link: "https://losoft.dev/imprint/" },
-          { text: "Privacy", link: "https://losoft.dev/privacy/" },
           { text: "Taube changelog", link: "/taube/changelog" },
           { text: "Taube Monitor changelog", link: "/monitor/changelog" },
+          { text: "Imprint", link: "https://losoft.dev/imprint/" },
+          { text: "Privacy", link: "https://losoft.dev/privacy/" },
         ],
       },
     ],
@@ -182,10 +183,5 @@ export default defineConfig({
       text: "Edit this page on GitHub",
     },
     socialLinks: [{ icon: "github", link: "https://github.com/lorenzh/taube" }],
-    footer: {
-      message:
-        'Released under the MIT License. <a href="/community">Community</a> · <a href="/faq">FAQ</a> · <a href="https://github.com/lorenzh/taube">GitHub</a> · A project from <a href="https://losoft.dev">losoft.dev</a> · <a href="https://losoft.dev/imprint/">Imprint</a> · <a href="https://losoft.dev/privacy/">Privacy</a>',
-      copyright: "Copyright © 2026 taube contributors",
-    },
   },
 });

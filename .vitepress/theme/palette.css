@@ -1,0 +1,53 @@
+/* Taube: violet with green, like the neck of a pigeon. The palettes of the
+   other two projects color their cards at the end of the home page. */
+:root {
+  --p-bg-1: #e6e0fb;
+  --p-bg-2: #e2f3f0;
+  --p-bar: #f1eefc;
+  --p-text: #2b2352;
+  --p-soft: #5a5380;
+  --p-card: #fff;
+  --p-field: #f1eefc;
+  --p-line: #ddd6f3;
+  --p-button: #4b3a8c;
+  --p-button-text: #fff;
+  --p-accent: #0f6b63;
+  --p-family-height: 44px;
+}
+.dark {
+  --p-bg-1: #211b40;
+  --p-bg-2: #142a30;
+  --p-bar: #1b1733;
+  --p-text: #f4f1ff;
+  --p-soft: #c3bbe2;
+  --p-card: #302857;
+  --p-field: #3d346a;
+  --p-line: #433a6c;
+  --p-button: #d9ceff;
+  --p-button-text: #251d4a;
+  --p-accent: #8fe0d4;
+}
+.p-project.collie {
+  --p-bg-1: #e3f0e4;
+  --p-bg-2: #fbf3e4;
+  --p-text: #14342b;
+  --p-soft: #476058;
+}
+.p-project.basset {
+  --p-bg-1: #dcebfd;
+  --p-bg-2: #fdf3e6;
+  --p-text: #152a52;
+  --p-soft: #4a5b7e;
+}
+.dark .p-project.collie {
+  --p-bg-1: #0f2b24;
+  --p-bg-2: #17221c;
+  --p-text: #eef6ef;
+  --p-soft: #b2cabf;
+}
+.dark .p-project.basset {
+  --p-bg-1: #101f3d;
+  --p-bg-2: #1c1f30;
+  --p-text: #eff4ff;
+  --p-soft: #b4c3e0;
+}
