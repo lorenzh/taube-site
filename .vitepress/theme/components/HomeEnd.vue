@@ -5,13 +5,13 @@ const others = [
   {
     id: "collie",
     name: "Collie",
-    does: "Your guide for software projects, from a first idea to a checked change.",
+    does: "Your guide for software projects. It picks the right skill, so you don't have to know them all.",
     size: [274, 400],
   },
   {
     id: "basset",
     name: "Basset",
-    does: "Find out whether a skill works, with real agents and real tasks.",
+    does: "Shows whether an agent really uses a skill, and what it does with it.",
     size: [359, 400],
   },
 ];
@@ -54,7 +54,7 @@ const others = [
       </nav>
       <p>
         By <a href="https://losoft.dev/">Lorenz Hilpert</a> and contributors. Open source under the
-        MIT license. Taube isn't at 1.0 yet, so commands can still change between releases.
+        MIT license. I'm still working on it, so commands can change before 1.0.
       </p>
     </div>
   </footer>

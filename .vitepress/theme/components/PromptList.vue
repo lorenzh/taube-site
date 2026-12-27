@@ -3,19 +3,19 @@
 const prompts = [
   {
     want: "Get a second opinion",
-    why: "If the same agent writes the code and the test, it makes the same assumption twice, and the test passes.",
+    why: "An agent that tests its own code can make the same mistake twice, and the test still passes.",
     say: "Use Taube to let Grok review this diff. Fix what it finds, then ask it to check again.",
     href: "/use-cases/second-opinion",
   },
   {
-    want: "Split the work",
-    why: "The jobs run at the same time. With a worktree each, the agents don't get in each other's way.",
+    want: "Split up the work",
+    why: "Three agents can work at the same time. Give each one its own worktree, so they don't overwrite each other.",
     say: "Split this refactoring into three jobs and run them with Taube, each in its own worktree.",
     href: "/use-cases/parallel-work",
   },
   {
-    want: "Compare answers",
-    why: "Several agents look at the same bug. You read the answers and decide which one you trust.",
+    want: "Ask all of them",
+    why: "Let three agents look at the same bug and see where they disagree.",
     say: "Send this bug to Codex, Claude and Grok as one Taube group and compare their answers.",
     href: "/use-cases/compare-agents",
   },

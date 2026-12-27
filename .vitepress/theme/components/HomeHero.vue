@@ -42,7 +42,7 @@ const jobs = [
             </li>
           </ul>
           <p class="p-source">
-            A real run, started from one chat in Claude Code. <a :href="story">How it went on</a>
+            This is from a real run in Claude Code. <a :href="story">How it went on</a>
           </p>
         </div>
       </div>
