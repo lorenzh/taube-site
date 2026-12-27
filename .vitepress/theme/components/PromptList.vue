@@ -1,35 +1,23 @@
 <script setup lang="ts">
-// Prompts for the most common uses, each linked to its page.
+// The three most common uses. The prompts come from the README of Taube.
 const prompts = [
   {
     want: "Get a second opinion",
-    say: "Get a cross-family review of this branch with Taube: Claude and Grok, in parallel. Fix what holds up.",
+    why: "If the same agent writes the code and the test, it makes the same assumption twice, and the test passes.",
+    say: "Use Taube to let Grok review this diff. Fix what it finds, then ask it to check again.",
     href: "/use-cases/second-opinion",
   },
   {
     want: "Split the work",
-    say: "Orchestrate this with Taube: split the migration into independent jobs, one worktree each. Verify every result before you integrate.",
+    why: "The jobs run at the same time. With a worktree each, the agents don't get in each other's way.",
+    say: "Split this refactoring into three jobs and run them with Taube, each in its own worktree.",
     href: "/use-cases/parallel-work",
   },
   {
-    want: "Build from a spec",
-    say: "Implement docs/specs/rate-limit.md with Taube. Let Codex and Grok compete, each in its own worktree. Judge both against the acceptance criteria and keep the winner.",
-    href: "/use-cases/spec-to-code",
-  },
-  {
-    want: "Compare agents",
-    say: "Send this flaky test to Codex, Claude and Grok as one Taube group. Compare their diagnoses and say which one you would trust.",
+    want: "Compare answers",
+    why: "Several agents look at the same bug. You read the answers and decide which one you trust.",
+    say: "Send this bug to Codex, Claude and Grok as one Taube group and compare their answers.",
     href: "/use-cases/compare-agents",
-  },
-  {
-    want: "Add something later",
-    say: 'Tell the Taube job "review" to also check the migration tests.',
-    href: "/use-cases/steer-a-running-job",
-  },
-  {
-    want: "Ask for the status",
-    say: "Which Taube jobs are still running? Collect the finished results.",
-    href: "/use-cases/steer-a-running-job#ask-for-the-status",
   },
 ];
 </script>
@@ -39,7 +27,8 @@ const prompts = [
     <li v-for="prompt in prompts" :key="prompt.want">
       <a :href="prompt.href">
         <strong>{{ prompt.want }}</strong>
-        <span>{{ prompt.say }}</span>
+        <span class="why">{{ prompt.why }}</span>
+        <span class="say-it">{{ prompt.say }}</span>
       </a>
     </li>
   </ul>
@@ -53,9 +42,9 @@ const prompts = [
   padding: 0;
   list-style: none;
 }
-@media (min-width: 720px) {
+@media (min-width: 860px) {
   .prompts {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 .prompts li {
@@ -75,9 +64,16 @@ const prompts = [
 }
 .prompts strong {
   color: var(--p-accent);
+  font-size: 18px;
   font-weight: 600;
 }
-.prompts span {
+.why {
+  color: var(--p-soft);
+  line-height: 1.55;
+}
+/* All bubbles sit on the lower edge, however long the text above is. */
+.say-it {
+  margin-top: auto;
   padding: 12px 18px;
   border-radius: 4px 20px 20px 20px;
   background: var(--vp-c-bg);

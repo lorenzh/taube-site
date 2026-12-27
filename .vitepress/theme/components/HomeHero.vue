@@ -32,8 +32,8 @@ const jobs = [
         />
         <div class="p-card">
           <p class="p-bubble">
-            Build a small CLI, mdlinks, that finds broken relative links and anchors in Markdown
-            files. […]
+            Build a small CLI […], then let one agent build it while another writes the tests,
+            review it with the other model family, and fix what the review proves.
           </p>
           <ul class="p-steps">
             <li v-for="job in jobs" :key="job.agent">

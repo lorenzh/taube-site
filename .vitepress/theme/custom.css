@@ -95,34 +95,12 @@
 .VPHome .vp-doc img {
   border-radius: 20px;
 }
-.VPHome .vp-doc dl {
-  display: grid;
-  gap: 16px;
-  margin: 28px 0;
-}
-@media (min-width: 640px) {
-  .VPHome .vp-doc dl {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-@media (min-width: 960px) {
-  .VPHome .vp-doc dl {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-.VPHome .vp-doc dl > div {
-  padding: 22px 24px;
-  border-radius: 20px;
-  background: var(--vp-c-bg-soft);
-}
-.VPHome .vp-doc dt {
-  font-weight: 600;
-}
-.VPHome .vp-doc dd {
-  margin: 6px 0 0;
-  color: var(--p-soft);
-  font-size: 16px;
-  line-height: 1.55;
+/* The first lines after the hero: why this project exists. */
+.VPHome .vp-doc .story h2 ~ p {
+  max-width: 720px;
+  color: var(--p-text);
+  font-size: 20px;
+  line-height: 1.6;
 }
 
 /* Prompts that a reader can say to their agent. */
