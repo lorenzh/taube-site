@@ -35,7 +35,7 @@ Taube cancels the running turn and sends the new instruction in the same convers
 
 </div>
 
-Your agent lists the jobs, waits for those that are close to done and brings the answers into your conversation. The `taube-collect` skill carries this.
+Your agent lists the jobs, waits for those that are close to done and brings the answers into your conversation. The `taube-dispatch` skill carries this.
 
 ## Stop, resume, continue
 
