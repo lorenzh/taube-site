@@ -6,21 +6,25 @@ description: Run Taube jobs over SSH on another machine, or let Taube pick a fre
 # Run jobs on other machines <Badge type="warning" text="experimental" />
 
 ::: warning Experimental
-Remote hosts are an experimental feature. Commands, options and behavior can change in any release, and some cases are not covered yet. Try it on work you can repeat.
+Remote hosts are an experimental feature. Commands, options and behavior can change in any release, and some cases aren't covered yet. Try it with work you can do again if something goes wrong.
 :::
 
-Your laptop does not have to carry every agent. Taube can start a job on another machine over SSH: a build server, a workstation or a small box under the desk.
+Your laptop doesn't have to run every agent. Taube can start a job over SSH on another machine, for example a build server, a workstation or a Raspberry Pi.
 
 ## Choose where the work goes
 
-Confirm the destination and what you can send, including prompts, attachments and Git history. Use a named host for a specific machine. For automatic placement, connect to the approved candidates first. See [host selection](/taube/remote-hosts) for connection policies.
+Before you start, be sure that your work may go to that machine. Prompts, attachments and Git history are sent there.
 
-- **Hosted repository.** With `--repo`, the host fetches a ref from the Git server. A completed run pushes its branch. Check `worktree.delivery` as well as the session status because a push can fail after the agent finishes.
-- **Unpushed commit.** With `--repo-local . --ref HEAD`, a trusted named host receives the selected commit and its history. Uncommitted edits stay on your machine. Use [sessions fetch](/taube/remote-hosts#send-an-unpushed-commit) to bring the result back.
+If you want a certain machine, name it. Taube can also pick a free one. For that, connect first to every host it may choose from. See [choose a host](/taube/remote-hosts#choose-a-host).
+
+The other machine needs your code as well. There are two ways:
+
+- **The code is on a Git server.** With `--repo`, the host fetches it from there. When the run completes, the host pushes its branch. That push can fail even though the agent finished, so check `worktree.delivery` as well as the session status.
+- **The commit is only on your machine.** With `--repo-local . --ref HEAD`, Taube sends the commit and its history to a host you name and trust. Uncommitted edits stay on your machine. Bring the result back with [sessions fetch](/taube/remote-hosts#send-an-unpushed-commit).
 
 ## Check the host and run a job
 
-This example uses the OpenSSH alias `pi5`, an unused Taube host name and a hosted repository. Replace the repository URL with one the host can fetch and push to. Review the SSH destination before connecting.
+In this example, `pi5` is an alias from your SSH configuration and `build-a` is the name you give the host in Taube. Check that the alias points to the right machine before you connect.
 
 ```sh
 taube config set hosts.build-a '{"ssh":"pi5","labels":["linux"]}'
@@ -28,7 +32,9 @@ taube hosts connect build-a --no-check
 taube hosts check build-a --no-install --skip-auth --json
 ```
 
-If the launcher is missing, follow the [installation guide](/taube/installation#install-on-a-remote-host). Sign in to Codex on the host. Remote dispatch requires permission mode `deny`. Allow required operations up front. This mode does not sandbox the agent.
+If the check says that Taube is missing on the host, follow the [installation guide](/taube/installation#install-on-a-remote-host). Then sign in to Codex on that machine.
+
+Now send the job. Replace the repository URL with one that the host can fetch from and push to.
 
 ```sh
 repo=git@example.org:team/project.git
@@ -40,4 +46,6 @@ taube dispatch codex --host build-a --repo "$repo" --ref main --dispatcher "$bat
 taube sessions wait --request-id review --host build-a --dispatcher "$batch" --exact --include-result
 ```
 
-Keep the host name from the receipt for later commands. Open [Taube Monitor](/monitor/#remote-hosts) to follow connected hosts alongside your local sessions.
+Remote jobs only run with the permission mode `deny`: when the agent asks for a permission, the request is cancelled. Allow what the job needs before you start it. This mode is not a sandbox. See [permissions](/taube/permissions).
+
+The job's receipt contains the host name. Keep it, later commands need it. In [Taube Monitor](/monitor/#remote-hosts) you see the jobs of connected hosts next to your local ones.

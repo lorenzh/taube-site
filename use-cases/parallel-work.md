@@ -5,7 +5,7 @@ description: Run independent parts of a task in parallel agents, each in its own
 
 # Split work among agents
 
-A large task often has parts that do not depend on each other: an API change, its tests, the documentation. Your agent hands each part to another agent and keeps the overview.
+Big tasks often have parts that don't need each other, for example three packages that move to a new API. Your agent gives each part to another agent and puts the results together.
 
 <div class="say">
 
@@ -15,25 +15,25 @@ A large task often has parts that do not depend on each other: an API change, it
 
 ## What happens
 
-1. Your agent finds the dependencies. Independent jobs form a batch; dependent jobs wait for their inputs.
-2. It writes one self-contained brief per job: the Git ref to read, the files the job owns, the expected output and the checks that must pass.
+1. Your agent works out which parts depend on each other. The independent ones start together, the others wait.
+2. It writes a brief for every job: which commit to start from, which files belong to the job, what should come out and which checks have to pass.
 3. It starts the jobs in the background and keeps working.
-4. It waits for the results, checks each one against its brief and looks at the actual changes.
-5. It sends concrete findings back to the agent that wrote the part.
-6. It integrates the parts and runs the combined checks.
+4. When a job is done, it compares the result with the brief and looks at the actual changes.
+5. If something is wrong, it tells the agent that wrote the part.
+6. At the end it puts the parts together and runs the checks on everything.
 
-The `taube-orchestrating` skill carries these steps.
+These steps are in the `taube-orchestrating` skill.
 
 ## Keep parallel edits apart
 
-With `--worktree`, a job gets its own Git worktree in `.worktrees/NAME` on the branch `taube/NAME`. Your uncommitted changes stay in your checkout. Taube records what each job changed: files, lines added and removed, and commits since the start. See [dispatch in a git worktree](/taube/cli#dispatch-in-a-git-worktree).
+Two agents that edit the same directory get in each other's way. With `--worktree`, a job gets its own Git worktree in `.worktrees/NAME` on the branch `taube/NAME`. It starts from a commit, so your uncommitted changes stay where they are. Afterwards Taube shows what the job changed: files, lines added and removed, and new commits. See [dispatch in a git worktree](/taube/cli#dispatch-in-a-git-worktree).
 
 ## Good to know
 
-- **A brief must stand alone.** The other agent does not see your conversation. See [write a good brief](/best-practices#write-a-brief-that-stands-alone).
-- **Name the jobs.** A request ID such as `api` or `tests` lets you say "tell the job `tests` to …" later.
-- **Limit the load.** Set how many agents run at once; extra jobs wait in a queue. See [limit concurrent sessions](/taube/configuration#limit-concurrent-sessions).
-- **Watch the batch.** [Taube Monitor](/monitor/) lists every job with its worktree, status and duration.
+- **The other agent doesn't see your chat.** Everything it needs has to be in the brief. See [write a brief that stands alone](/best-practices#write-a-brief-that-stands-alone).
+- **Give the jobs names.** With a request ID such as `api` or `tests` you can later say "tell the job `tests` to …".
+- **Limit how many run at once.** The others wait in a queue. See [limit concurrent sessions](/taube/configuration#limit-concurrent-sessions).
+- **Watch them.** [Taube Monitor](/monitor/) shows every job with its worktree, status and duration.
 
 ## Under the hood
 

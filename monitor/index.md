@@ -5,20 +5,26 @@ description: User manual for Taube Monitor, the live terminal monitor for Taube 
 
 # Taube Monitor manual
 
-Taube Monitor shows your Taube sessions live in the terminal: the session list, the conversation of each session, group comparisons and reports.
+Taube Monitor runs in your terminal and shows what your agents are doing. You see every job, can read its conversation while it runs and compare the answers of a group.
+
+To have a look without any setup, start the demo:
+
+```sh
+npx @losoft/taube-monitor --demo
+```
 
 ![Taube Monitor tour: session list, group comparison, session details and search](/img/monitor/monitor-demo.gif)
 
 | Guide | What it covers |
 | --- | --- |
-| [Terminal monitor](terminal-monitor.md) | Install, start and choose which sessions you see |
-| [Workflow details](terminal-monitor.md#workflow-details) | Follow local runs through the tree, graph and journal |
-| [Read sessions](reading-sessions.md) | Compare groups, spot quiet runs and inspect context, costs and branch delivery |
-| [Act on sessions](acting-on-sessions.md) | Reply, interrupt a running turn, see permission requests and stop a run |
-| [Keyboard shortcuts](keyboard-shortcuts.md) | Keys in the list and the details view |
+| [Terminal monitor](terminal-monitor.md) | Install it, start it and choose which sessions you see |
+| [Workflow details](terminal-monitor.md#workflow-details) | Follow a workflow as a tree, a graph or a journal |
+| [Read sessions](reading-sessions.md) | Compare groups, spot quiet runs, check context and costs |
+| [Act on sessions](acting-on-sessions.md) | Reply, interrupt, stop a run and see permission requests |
+| [Keyboard shortcuts](keyboard-shortcuts.md) | All keys for the list and the details |
 | [Settings](settings.md) | Taube home, keyboard presets, mouse, date and time format, columns and themes |
-| [Reports](reports.md) | Record watch events and make a summary |
-| [Troubleshooting](troubleshooting.md) | Messages the monitor shows and what to do about them |
+| [Reports](reports.md) | Record what happened and get a summary |
+| [Troubleshooting](troubleshooting.md) | What a message means and what to do |
 | [Claude Code plugin](claude-code-plugin.md) <Badge type="warning" text="experimental" /> | The session pane inside Claude Code |
 
 ## Tour
@@ -37,10 +43,10 @@ Taube Monitor shows your Taube sessions live in the terminal: the session list, 
 
 ## Remote hosts <Badge type="warning" text="experimental" />
 
-Taube Monitor follows sessions on [remote hosts](/taube/remote-hosts) with an open Taube connection. Connect in your terminal with `taube hosts connect NAME`. The monitor never opens SSH connections itself.
+The monitor can also show jobs that run on [other machines](/taube/remote-hosts). Connect to the machine first with `taube hosts connect NAME`. The monitor never opens an SSH connection itself.
 
-Use **Alt+h** to cycle through connected hosts. Press **Alt+o** to check capacity or find the recovery command for a disconnected host. Its last rows stay visible as [stale sessions](reading-sessions.md#sessions-across-hosts) while other hosts keep updating.
+Press **Alt+h** to switch between the connected hosts. **Alt+o** shows how much room they have. If a host is disconnected, you'll also find the command there to connect it again. Until then its last rows stay in the list, marked as [stale](reading-sessions.md#sessions-across-hosts).
 
-Taube Monitor is pre-1.0. See the [changelog](changelog.md) for released changes.
+Taube Monitor is below version 1.0. The [changelog](changelog.md) lists every change.
 
 Source code and issues: [lorenzh/taube-monitor](https://github.com/lorenzh/taube-monitor) · Package: [@losoft/taube-monitor](https://www.npmjs.com/package/@losoft/taube-monitor)

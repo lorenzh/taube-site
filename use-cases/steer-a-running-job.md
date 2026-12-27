@@ -5,7 +5,7 @@ description: Follow up, redirect, stop or continue a job that another agent is w
 
 # Steer a running job
 
-A job that runs in the background is not out of reach. You can add to it, change its direction or end it, and pick up a conversation that has finished.
+You forgot something, or the other agent is on the wrong track? You can still talk to a job that's already running, and also to one that has finished.
 
 ## Add something
 
@@ -15,7 +15,7 @@ A job that runs in the background is not out of reach. You can add to it, change
 
 </div>
 
-Your agent sends another prompt to the same conversation, by the job's ID or by the name you gave it. The other agent takes it up after its current turn. See [send a follow-up](/taube/follow-ups#send-a-follow-up).
+Your agent sends this into the same conversation. The other agent finishes what it's doing and then reads it. You can use the job's ID or the name you gave it. See [send a follow-up](/taube/follow-ups#send-a-follow-up).
 
 ## Change direction now
 
@@ -25,7 +25,7 @@ Your agent sends another prompt to the same conversation, by the job's ID or by 
 
 </div>
 
-Taube cancels the running turn and sends the new instruction in the same conversation. The agent keeps its context, so this is better than stopping the job and starting a new one. See [interrupt the running turn](/taube/follow-ups#interrupt-the-running-turn).
+Taube stops what the agent is doing right now and sends the new instruction. The agent still knows everything it has read so far. With a new job it would have to start from zero. See [interrupt the running turn](/taube/follow-ups#interrupt-the-running-turn).
 
 ## Ask for the status
 
@@ -35,16 +35,16 @@ Taube cancels the running turn and sends the new instruction in the same convers
 
 </div>
 
-Your agent lists the jobs, waits for those that are close to done and brings the answers into your conversation. The `taube-dispatch` skill carries this.
+Your agent looks up the jobs and brings the finished answers into your chat.
 
 ## Stop, resume, continue
 
-- **Stop** a job that is no longer needed. See [stop a session](/taube/cli#stop-a-session).
-- **Resume** a finished conversation to ask one more thing.
-- **Continue** a run that failed or was interrupted, in the agent's own session.
+- **Stop** a job you don't need any more. See [stop a session](/taube/cli#stop-a-session).
+- **Resume** a finished job to ask one more thing.
+- **Continue** a job that failed or was interrupted.
 
-See [resume a native session](/taube/resume).
+The agent keeps its conversation when you resume or continue. See [resume a native session](/taube/resume).
 
 ## Do it from the monitor
 
-In [Taube Monitor](/monitor/terminal-monitor) you can reply to a session, interrupt and send, answer permission requests and stop a run with a key press, while you read the conversation.
+You can do most of this in [Taube Monitor](/monitor/acting-on-sessions) too, while you read along: reply, interrupt or stop a job with a key press.

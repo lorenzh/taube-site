@@ -1,31 +1,31 @@
 ---
 title: Run a repeatable workflow
-description: Write a multi-step job once as a Taube workflow, with retries, parallel spreads and loops.
+description: Write down a job with several steps once and run it again whenever you need it.
 ---
 
 # Run a repeatable workflow
 
-A JSON workflow can repeat a review after each repair or run the same check across several sections. Save it in your project to rerun the procedure.
+Some jobs always go the same way: review, fix, review again. Write the steps into a workflow file once and run it whenever you need it. The file is JSON and lives in your project. You don't have to write it by hand, your agent can do it with the `taube-workflow` skill.
 
 ## What happens
 
-1. You write a JSON workflow with one or more steps: a prompt to an agent, a transform, a loop or a nested workflow.
-2. Taube validates the file offline: step graph, targets, limits and an estimated dispatch count.
-3. You run it. Taube executes steps in file order. A spread starts a separate conversation for each item and joins the results.
-4. You collect the output: the executed steps' values, or whatever the workflow names as `output`.
+1. You write a file with one or more steps. A step can be a prompt to an agent, a calculation on earlier results, a loop or another workflow.
+2. Taube checks the file without starting an agent. It looks at the steps, the targets and the limits, and estimates how many jobs the run will start.
+3. You run it. Taube goes through the steps in the order of the file.
+4. You get the results of all steps that ran, or only the part you named as `output`.
 
 ## Good to know
 
-- **Find a saved workflow.** Use `taube workflow list` to discover definitions and `taube workflow show NAME` to inspect the file, settings and steps before dispatch.
-- **Validate before you run.** `taube workflow validate FILE` reports invalid names and unavailable targets. It warns when the estimated dispatch count exceeds the configured limit.
-- **A loop re-reviews until ready.** A `repeat` step runs its body each round and tests `until`; carry findings between rounds in `state`.
-- **A spread fans one prompt out over a list.** Each element gets its own conversation; the join reports which succeeded and which failed, matched back to their item.
-- **Try it without dispatching.** `taube workflow run FILE --stub REPLIES.json` exercises the control flow with zero real dispatches.
-- **Detach a long run.** `taube workflow run FILE --detach` registers the run and returns at once; `taube workflow wait RUN` collects the result later, and `taube workflow watch --id RUN` follows it live.
+- **Check it first.** `taube workflow validate FILE` finds invalid names and agents that aren't available. It also warns you when the run would start more jobs than your limit allows.
+- **Try it without real agents.** With `taube workflow run FILE --stub REPLIES.json` you write the answers yourself and see which steps run.
+- **Repeat until it's right.** A `repeat` step runs its steps again until the condition in `until` is true. Use `state` to carry findings into the next round.
+- **Ask the same thing for a whole list.** This is called a spread. Every item gets its own conversation, and at the end you see which ones worked and which ones didn't.
+- **Let long runs go to the background.** `taube workflow run FILE --detach` returns at once. Follow the run with `taube workflow watch --id RUN` and collect the result with `taube workflow wait RUN`.
+- **Find your workflows again.** `taube workflow list` shows the saved ones, `taube workflow show NAME` the steps and settings of one.
 
 ## Under the hood
 
-A loop that reviews a README for broken links until the reviewer reports it ready, repairing in between:
+This workflow looks for broken links in a README. If the reviewer finds one, the next step repairs it, and the review starts again. After three rounds it stops.
 
 ```json
 {
@@ -62,6 +62,8 @@ taube workflow validate review-fix.json --cwd . --accept-edits
 taube workflow run review-fix.json --cwd . --accept-edits
 ```
 
-For a detached run, open [workflow details](/monitor/terminal-monitor#workflow-details) in Taube Monitor and press **t** to switch between Tree, Graph and Journal. If the workflow ends with a choice, use `taube workflow decision RUN --wait` to [collect the decision](/taube/workflow#collect-a-terminal-decision) before starting the next run.
+You can follow a run in Taube Monitor. Open its [workflow details](/monitor/terminal-monitor#workflow-details) and press **t** to switch between Tree, Graph and Journal.
+
+A workflow can also end with a question to you. Get it with `taube workflow decision RUN --wait`. Your answer is the input for the next run. See [collect a decision](/taube/workflow#collect-a-terminal-decision).
 
 Details: [workflow reference](/taube/workflow).
