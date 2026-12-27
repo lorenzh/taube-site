@@ -1,47 +1,23 @@
 <script setup lang="ts">
-// One prompt per skill the Taube plugin ships, each linked to its page.
+// The three most common uses. The prompts come from the README of Taube.
 const prompts = [
   {
-    want: "To build from a spec",
-    say: "Implement docs/specs/rate-limit.md with Taube. Let Codex and Grok compete, each in its own worktree. Judge both against the acceptance criteria and keep the winner.",
-    skill: "taube-orchestrating",
-    href: "/use-cases/spec-to-code",
-  },
-  {
-    want: "A second opinion",
-    say: "Get a cross-family review of this branch with Taube: Claude and Grok, in parallel. Fix what holds up.",
-    skill: "taube-cross-family-review",
+    want: "Get a second opinion",
+    why: "An agent that tests its own code can make the same mistake twice, and the test still passes.",
+    say: "Use Taube to let Grok review this diff. Fix what it finds, then ask it to check again.",
     href: "/use-cases/second-opinion",
   },
   {
-    want: "Parallel work",
-    say: "Orchestrate this with Taube: split the migration into independent jobs, one worktree each. Verify every result before you integrate.",
-    skill: "taube-orchestrating",
+    want: "Split up the work",
+    why: "Three agents can work at the same time. Give each one its own worktree, so they don't overwrite each other.",
+    say: "Split this refactoring into three jobs and run them with Taube, each in its own worktree.",
     href: "/use-cases/parallel-work",
   },
   {
-    want: "To compare agents",
-    say: "Send this flaky test to Codex, Claude and Grok as one Taube group. Compare their diagnoses and say which one you would trust.",
-    skill: "taube-dispatch",
+    want: "Ask all of them",
+    why: "Let three agents look at the same bug and see where they disagree.",
+    say: "Send this bug to Codex, Claude and Grok as one Taube group and compare their answers.",
     href: "/use-cases/compare-agents",
-  },
-  {
-    want: "A follow-up",
-    say: "Tell the Taube job `review` to also check the migration tests.",
-    skill: "taube-dispatch",
-    href: "/use-cases/steer-a-running-job",
-  },
-  {
-    want: "A status",
-    say: "Which Taube jobs are still running? Collect the finished results.",
-    skill: "taube-collect",
-    href: "/use-cases/steer-a-running-job#ask-for-the-status",
-  },
-  {
-    want: "An explanation",
-    say: "How does Taube continue a conversation that has already ended?",
-    skill: "taube-docs",
-    href: "/taube/resume",
   },
 ];
 </script>
@@ -50,9 +26,9 @@ const prompts = [
   <ul class="prompts">
     <li v-for="prompt in prompts" :key="prompt.want">
       <a :href="prompt.href">
-        <span class="want">{{ prompt.want }}</span>
-        <span class="line"><span aria-hidden="true">&gt; </span>{{ prompt.say }}</span>
-        <span class="skill">{{ prompt.skill }}</span>
+        <strong>{{ prompt.want }}</strong>
+        <span class="why">{{ prompt.why }}</span>
+        <span class="say-it">{{ prompt.say }}</span>
       </a>
     </li>
   </ul>
@@ -60,48 +36,55 @@ const prompts = [
 
 <style scoped>
 .prompts {
-  margin: 24px 0 16px;
+  display: grid;
+  gap: 16px;
+  margin: 28px 0 24px;
   padding: 0;
-  border-top: 1px solid var(--vp-c-divider);
   list-style: none;
+}
+@media (min-width: 860px) {
+  .prompts {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 .prompts li {
   margin: 0;
-  border-bottom: 1px solid var(--vp-c-divider);
 }
 .prompts a {
-  display: grid;
-  gap: 4px 24px;
-  padding: 14px 0;
-  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 22px;
+  border-radius: 24px;
+  background: var(--vp-c-bg-soft);
+  color: var(--p-text);
+  font-weight: 400;
   text-decoration: none;
 }
-@media (min-width: 720px) {
-  .prompts a {
-    grid-template-columns: 10rem 1fr auto;
-    align-items: baseline;
-  }
+.prompts strong {
+  color: var(--p-accent);
+  font-size: 18px;
+  font-weight: 600;
 }
-.want {
-  color: var(--vp-c-text-2);
-  font-size: 14px;
+.why {
+  color: var(--p-soft);
+  line-height: 1.55;
 }
-.skill {
-  color: var(--vp-c-text-3);
-  font-family: var(--vp-font-family-mono);
-  font-size: 12px;
+/* All bubbles sit on the lower edge, however long the text above is. */
+.say-it {
+  margin-top: auto;
+  padding: 12px 18px;
+  border-radius: 4px 20px 20px 20px;
+  background: var(--vp-c-bg);
+  line-height: 1.55;
 }
-.line {
-  color: var(--vp-c-text-1);
-  font-family: var(--vp-font-family-mono);
-  font-size: 14px;
-  line-height: 1.6;
+.prompts a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.line span {
-  color: var(--vp-c-brand-1);
-}
-.prompts a:hover .line,
-.prompts a:focus-visible .line {
-  color: var(--vp-c-brand-1);
+.prompts a:focus-visible {
+  outline: 3px solid var(--p-accent);
+  outline-offset: 2px;
 }
 </style>

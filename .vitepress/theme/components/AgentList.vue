@@ -22,33 +22,31 @@ const agents = [
 </template>
 
 <style scoped>
-/* Plain labels in one row on a wide screen. They wrap on a narrow one. */
 .agents {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 18px 28px;
+  gap: 10px;
   margin: 24px 0;
-  padding: 18px 0;
-  border-block: 1px solid var(--vp-c-divider);
+  padding: 0;
   list-style: none;
 }
 .agents li {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-  white-space: nowrap;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
 }
 .agents span {
-  color: var(--vp-c-text-1);
-  font-size: 15px;
+  color: var(--p-text);
   font-weight: 500;
 }
 .agents code {
   padding: 0;
   background: none;
-  color: var(--vp-c-text-2);
-  font-size: 12.5px;
+  color: var(--p-soft);
+  font-size: 13px;
 }
 </style>
