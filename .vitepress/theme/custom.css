@@ -125,3 +125,19 @@
   color: var(--p-text);
   font-size: 16px;
 }
+
+/* Four projects need more room than three. */
+@media (max-width: 520px) {
+  .p-family img {
+    display: none;
+  }
+}
+@media (min-width: 1080px) {
+  .p-more-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .p-more-grid .p-project {
+    grid-template-columns: 92px 1fr;
+    gap: 18px;
+  }
+}
