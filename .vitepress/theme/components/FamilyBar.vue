@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const projects = ["Collie", "Basset", "Taube"];
+const projects = ["Collie", "Basset", "Taube", "Seal"];
 const own = "Taube";
 </script>
 

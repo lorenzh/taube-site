@@ -6,7 +6,7 @@ The site is built with [VitePress](https://vitepress.dev). This repository holds
 
 - the home page, [get started](start.md), the [use cases](use-cases/), [best practices](best-practices.md), the [FAQ](faq.md) and the [community page](community.md);
 - one overview page per manual, `taube/index.md` and `monitor/index.md`;
-- the theme and its components in `.vitepress/theme/`. `base/base.css` holds the look that the sites of Taube, Collie and Basset share, in plain CSS. `palette.css` holds the colors of Taube.
+- the theme and its components in `.vitepress/theme/`. `base/base.css` holds the look that the sites of Taube, Collie, Basset and Seal share, in plain CSS. `palette.css` holds the colors of Taube.
 
 The guides and changelogs are not stored here. The build copies them from the two project repositories.
 

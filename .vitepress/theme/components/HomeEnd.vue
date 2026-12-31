@@ -14,6 +14,12 @@ const others = [
     does: "Shows whether an agent really uses a skill, and what it does with it.",
     size: [359, 400],
   },
+  {
+    id: "seal",
+    name: "Seal",
+    does: "An MCP server that lets your AI agent slice, print and calibrate on your 3D printer.",
+    size: [664, 820],
+  },
 ];
 </script>
 

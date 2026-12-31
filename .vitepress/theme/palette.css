@@ -1,5 +1,5 @@
 /* Taube: violet with green, like the neck of a pigeon. The palettes of the
-   other two projects color their cards at the end of the home page. */
+   other projects color their cards at the end of the home page. */
 :root {
   --p-bg-1: #e6e0fb;
   --p-bg-2: #e2f3f0;
@@ -39,6 +39,12 @@
   --p-text: #152a52;
   --p-soft: #4a5b7e;
 }
+.p-project.seal {
+  --p-bg-1: #fae6cd;
+  --p-bg-2: #e6f1f5;
+  --p-text: #24344a;
+  --p-soft: #56616f;
+}
 .dark .p-project.collie {
   --p-bg-1: #0f2b24;
   --p-bg-2: #17221c;
@@ -50,4 +56,10 @@
   --p-bg-2: #1c1f30;
   --p-text: #eff4ff;
   --p-soft: #b4c3e0;
+}
+.dark .p-project.seal {
+  --p-bg-1: #33231f;
+  --p-bg-2: #182833;
+  --p-text: #faf2e8;
+  --p-soft: #d2c4b6;
 }
