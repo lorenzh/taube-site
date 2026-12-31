@@ -61,10 +61,13 @@ export default defineConfig({
   // Every page gets its own title, description and address for link previews.
   transformHead({ pageData }) {
     const path = pageData.relativePath.replace(/(index)?\.md$/, "");
+    const shareTitle = path
+      ? pageData.title || "Taube"
+      : "Taube: use one harness to run the others";
     return [
       ["link", { rel: "canonical", href: `${site}/${path}` }],
       ["meta", { property: "og:url", content: `${site}/${path}` }],
-      ["meta", { property: "og:title", content: pageData.title || "Taube" }],
+      ["meta", { property: "og:title", content: shareTitle }],
       [
         "meta",
         { property: "og:description", content: pageData.description || description },
